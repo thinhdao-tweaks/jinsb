@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xkeys",
   "name": "0xKeys",
-  "version": "0.6",
+  "version": "0.7",
   "author": "Thinh Dao",
   "section": "System",
   "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả, dịch\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all, translate. Test version, portrait only.",
@@ -53,18 +53,19 @@
       "default": true
     },
     {
-      "key": "nguonDich",
-      "title": "Dịch bằng\nTranslate with",
+      "key": "kieuDich",
+      "title": "Bấm nút Dịch thì\nThe Translate button",
       "kind": "choice",
       "options": [
-        "Bảng dịch của iOS / iOS",
-        "Google Dịch / Google"
+        "Ra luôn trong ô / Replaces the text",
+        "Hiện bảng nhỏ / Shows a card",
+        "Bảng của iOS / iOS sheet"
       ],
-      "default": "Bảng dịch của iOS / iOS"
+      "default": "Ra luôn trong ô / Replaces the text"
     },
     {
       "key": "dichSang",
-      "title": "Google: tiếng Việt dịch sang\nGoogle: translate Vietnamese to",
+      "title": "Tiếng Việt dịch sang\nVietnamese to",
       "kind": "choice",
       "options": [
         "Tiếng Anh / English",
@@ -76,8 +77,18 @@
       "default": "Tiếng Anh / English"
     },
     {
+      "key": "nguonDich",
+      "title": "Dịch bằng\nTranslate with",
+      "kind": "choice",
+      "options": [
+        "MyMemory",
+        "Google (không chính thức / unofficial)"
+      ],
+      "default": "MyMemory"
+    },
+    {
       "kind": "note",
-      "title": "Nút Dịch: bôi đen một đoạn rồi bấm, không bôi thì dịch cả ô. Chọn Google thì đoạn chữ được gửi tới Google để dịch. Tiếng khác được dịch về tiếng Việt.\nTranslate works on the selected text, or on the whole field. With Google, that text is sent to Google."
+      "title": "Bôi đen một đoạn rồi bấm Dịch, không bôi thì dịch cả ô. Sai thì bấm Trở lại. Tiếng khác được dịch về tiếng Việt. MyMemory cho 5.000 ký tự mỗi ngày. Hai kiểu đầu gửi đoạn chữ đó qua mạng để dịch, tweak hỏi một lần trước khi gửi. Không muốn gửi cho bên ngoài thì chọn Bảng của iOS, bảng này của Apple.\nTranslate works on the selection, or the whole field. The first two ways send that text to the service above, after asking once. The iOS sheet is Apple's own."
     },
     {
       "kind": "note",
@@ -89,6 +100,18 @@
     }
   ],
   "changes": [
+    {
+      "v": "0.7",
+      "ngay": "1/1/2027",
+      "moi": [
+        "Bấm Dịch là chữ trong ô thành tiếng Anh luôn, không hiện bảng. Sai thì bấm Trở lại",
+        "Dịch bằng MyMemory, hỏi một lần trước khi gửi chữ đi. Vẫn chọn được bảng của iOS"
+      ],
+      "en": [
+        "Translate now replaces the text right away. Undo brings it back",
+        "Uses MyMemory and asks once before sending text. The iOS sheet is still an option"
+      ]
+    },
     {
       "v": "0.6",
       "ngay": "1/1/2027",

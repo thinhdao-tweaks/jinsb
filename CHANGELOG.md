@@ -41,6 +41,13 @@
 
 ## 0xKeys
 
+**0.7** (1/1/2027)
+
+- Bấm Dịch là chữ trong ô thành tiếng Anh luôn, không hiện bảng. Sai thì bấm Trở lại
+- Dịch bằng MyMemory, hỏi một lần trước khi gửi chữ đi. Vẫn chọn được bảng của iOS
+- EN: Translate now replaces the text right away. Undo brings it back
+- EN: Uses MyMemory and asks once before sending text. The iOS sheet is still an option
+
 **0.6** (1/1/2027)
 
 - Thêm nút Dịch: bôi đen chữ rồi bấm, không bôi thì dịch cả ô. Mặc định dùng bảng dịch của iOS, có thể chọn Google Dịch
