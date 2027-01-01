@@ -17,3 +17,11 @@ Bản gốc: https://github.com/DamiienL/YV5B0Repo và https://github.com/Jond-i
 Mỗi bản có gì mới: [CHANGELOG.md](CHANGELOG.md).
 
 Ra bản mới: tăng `version`, thêm một mục vào đầu `changes` trong `package.json` của tweak, rồi chạy `python3 congcu/dang.py`. Thiếu ghi chú thì công cụ dừng lại.
+
+## Ủng hộ / Support
+
+Tweak miễn phí, mã nguồn mở. Nếu thấy hữu ích, bạn có thể mời mình ly cà phê: https://ko-fi.com/thinhdaotw
+
+Không ủng hộ cũng không sao, gặp bug gửi log là giúp mình nhiều rồi.
+
+Free and open source. If these tweaks help you, you can buy me a coffee on Ko-fi. Bug reports help just as much.
