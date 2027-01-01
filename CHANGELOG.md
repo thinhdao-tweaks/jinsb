@@ -41,6 +41,11 @@
 
 ## 0xKeys
 
+**0.8** (1/1/2027)
+
+- Tạm bỏ nút Dịch, làm sau. Còn lại như bản 0.5
+- EN: The Translate button is gone for now. Otherwise the same as 0.5
+
 **0.7** (1/1/2027)
 
 - Bấm Dịch là chữ trong ô thành tiếng Anh luôn, không hiện bảng. Sai thì bấm Trở lại

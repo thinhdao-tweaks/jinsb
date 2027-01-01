@@ -27,12 +27,12 @@
   {
    "id": "vn.thinh.0xkeys",
    "name": "0xKeys",
-   "version": "0.7",
+   "version": "0.8",
    "author": "Thinh Dao",
-   "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả, dịch\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all, translate. Test version, portrait only.\n\nMới ở bản 0.7 (1/1/2027)\n- Bấm Dịch là chữ trong ô thành tiếng Anh luôn, không hiện bảng. Sai thì bấm Trở lại\n- Dịch bằng MyMemory, hỏi một lần trước khi gửi chữ đi. Vẫn chọn được bảng của iOS\n\nEN\n- Translate now replaces the text right away. Undo brings it back\n- Uses MyMemory and asks once before sending text. The iOS sheet is still an option",
+   "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all. Test version, portrait only.\n\nMới ở bản 0.8 (1/1/2027)\n- Tạm bỏ nút Dịch, làm sau. Còn lại như bản 0.5\n\nEN\n- The Translate button is gone for now. Otherwise the same as 0.5",
    "section": "System",
-   "file": "packages/vn.thinh.0xkeys-0.7-c7d58b74.json",
-   "sha256": "c7d58b74de8b136c412b22d5e6b373c6cf8d4820d63f746c4c03fba72bf5605e"
+   "file": "packages/vn.thinh.0xkeys-0.8-77292d23.json",
+   "sha256": "77292d236b2c69ba24afe75b278097a67805e20c3d1c662d24bdad8cb349bcb9"
   },
   {
    "id": "vn.thinh.ngayamduong",
