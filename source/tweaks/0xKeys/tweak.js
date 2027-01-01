@@ -1,6 +1,7 @@
-// 0xKeys 0.3 - thanh nút trên bàn phím: sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả. GPLv3.
+// 0xKeys 0.4 - thanh nút trên bàn phím: sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả. GPLv3.
 // Sống trong SpringBoard: một cửa sổ nhỏ nằm đè lên hàng gợi ý từ, bấm nút thì gửi phím tắt của bàn phím rời tới ô đang gõ.
 // Cách gửi phím và hỏi vùng bàn phím học theo ClipLog, cách giữ bàn phím không đổi chủ khi chạm học theo MilkyWay (jinsb, 34306).
+// Cách nghe bàn phím mở đóng, trung tâm điều khiển và lúc rời app học theo PullOver Pro và Edge Launcher của Jond_ie (https://github.com/project-dy/jinsb-repo, GPLv3).
 if (typeof newClass !== "function" || typeof __jinsb === "undefined") throw new Error("0xKeys cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
 const thu = (viec, fn, hong = null) => { try { return fn(); } catch (e) { log("0xKeys: " + viec + ": " + e); return hong; } };
 const may = () => cls("UIApplication").sharedApplication(), manChinh = () => cls("UIScreen").mainScreen();
@@ -48,7 +49,7 @@ const NUT = [
   ["Ẩn bàn phím", ["keyboard.chevron.compact.down", "chevron.down"], () => anPhim(), null],
   ["Chọn tất cả", ["checklist", "text.badge.checkmark"], () => toHop(CMD, 0x04), null],
 ];
-let cua = null, thanh = null, nut = [], hien = false, tamAn = false, lan = 0;
+let cua = null, thanh = null, nut = [], hien = false, tamAn = false, lan = 0, choOn = 0, daGhi = false;
 const rung = () => { if (pref("rung")) try { cls("UIImpactFeedbackGenerator").alloc().initWithStyle_(0).impactOccurred(); } catch (e) { } };
 const hinh = ten => { for (const t of ten) { const h = cls("UIImage").systemImageNamed_withConfiguration_(t, cls("UIImageSymbolConfiguration").configurationWithPointSize_weight_(19, 4)); if (h) return h; } return null; };
 const bam = fn => ["v24@0:8@16", (self, orig, x) => { thu("bấm", () => fn(x)); }];
@@ -89,9 +90,14 @@ function dat(cao) {
 }
 function bay(cao) {
   const c = canhNay(); if (!c) return; if (!cua) dung(c); else if (!c.isEqual_(cua.windowScene())) cua.setWindowScene_(c);
-  dat(cao); cua.setHidden_(false); hien = true;
+  dat(cao); const V = cls("UIView"); cua.setUserInteractionEnabled_(true); if (cua.isHidden()) cua.setAlpha_(0); cua.setHidden_(false); hien = true;
+  V.beginAnimations_context_(null, null); V.setAnimationDuration_(0.12); cua.setAlpha_(1); V.commitAnimations();
+  if (!daGhi) { daGhi = true; thu("cấp cửa sổ", () => { const b = dieuKhien(); log("0xKeys: cửa sổ bàn phím cấp " + (coHam(b, "hostingWindow") && b.hostingWindow() ? b.hostingWindow().windowLevel() : "không rõ") + ", thanh cấp " + cua.windowLevel()); }); }
 }
-function giau() { if (cua) cua.setHidden_(true); hien = false; }
+function giau(ngay) {                                         // mờ nhanh rồi mất; từ lúc này không nhận chạm nữa
+  choOn = 0; if (!cua || !hien) { hien = false; return; } hien = false; cua.setUserInteractionEnabled_(false); if (ngay) { cua.setHidden_(true); return; }
+  const V = cls("UIView"); V.beginAnimations_context_(null, null); V.setAnimationDuration_(0.1); cua.setAlpha_(0); V.commitAnimations(); after(0.12, () => { if (!hien) cua.setHidden_(true); });
+}
 
 // ---------------- ẩn bàn phím ----------------
 // Chưa biết iOS 27 nghe cách nào: thử lần lượt, cách nào được thì ghi vào log và lần sau dùng luôn.
@@ -123,23 +129,56 @@ const cuaTa = w => !!cua && !!w && thu("cửa sổ", () => !!w.isEqual_(cua), fa
 hook("SBKeyboardFocusCoordinator", "shouldAllowInteractionTrackingKeyboardFocusUpdateForWindow:", (self, orig, w) => cuaTa(w) ? false : orig());
 hook("SpringBoard", "_systemShellAllowsInteractionTrackingKeyboardFocusUpdateForWindow:", (self, orig, w) => cuaTa(w) ? false : orig());
 
-let dungNgo = null, nhip = 0, loiLien = 0, choOn = 0;
+// Ba thứ làm thanh phải biến mất ngay: bàn phím đóng, rời app, và có gì phủ lên (trung tâm điều khiển, trung tâm thông báo).
+// iOS báo cả ba đúng lúc bắt đầu. Riêng vùng bàn phím thì sau khi đóng chừng một giây iOS vẫn trả lời như còn mở, nên vừa nghe tin là chặn hiện lại một lúc.
+const coHam = (o, s) => !!o && !!o.call("respondsToSelector:", s), co1 = (o, ...ten) => ten.some(t => coHam(o, t) && !!o.call(t));
+let chanPhim = 0, chanRoi = 0, cheDo = 0, ngheDuoc = false, soTin = 0, boChe = null, cheCu = "";
+const tin = s => { if (soTin < 40) { soTin++; log("0xKeys: " + s); } };
+function biChe() {                                            // tên thứ đang phủ lên app, "" là không có gì
+  if (!boChe) {
+    const c = canhNay(), chung = (ten, ...cach) => { const k = cls(ten); for (const s of cach) if (coHam(k, s)) return k.call(s); return null; };
+    boChe = [["trung tâm điều khiển", coHam(c, "controlCenterController") ? c.controlCenterController() : chung("SBControlCenterController", "sharedInstance")], ["trung tâm thông báo", chung("SBCoverSheetPresentationManager", "sharedInstanceForMainDisplay", "sharedInstance")], ["trình chuyển app", coHam(c, "switcherController") ? c.switcherController() : null]];
+  }
+  const ten = co1(boChe[0][1], "isVisible", "isPresented") ? boChe[0][0] : co1(boChe[1][1], "isVisible", "isPresented") ? boChe[1][0] : cheDo === 2 && co1(boChe[2][1], "isAnySwitcherVisible") ? boChe[2][0] : "";
+  if (ten !== cheCu) { cheCu = ten; if (ten) tin("bị che: " + ten); } return ten;
+}
+function roi(vi, cho) { chanRoi = Date.now() + cho; if (hien) { tin("ẩn vì " + vi); giau(); } if (nhip) datNhip(0.12); }
+
+hook("_UIKeyboardArbiterClientInputDestination", "_didHandleKeyboardClientChange:shouldConsiderSnapshottingKeyboard:isLocalEvent:", (self, orig, tt) => {
+  const kq = orig();
+  if (bat && tt) thu("tin bàn phím", () => {
+    const mo = !!tt.keyboardOnScreen(), f = tt.keyboardPosition() || []; if (!ngheDuoc) { ngheDuoc = true; log("0xKeys: nghe được tin bàn phím"); } tin("bàn phím " + (mo ? "mở " : "đóng ") + Array.from(f).map(Math.round).join(","));
+    if (mo) { chanPhim = 0; datNhip(0.12); } else { chanPhim = Date.now() + 1500; tamAn = false; if (hien) giau(); }
+  });
+  return kq;
+});
+hook("SBControlCenterController", "_willPresent", (self, orig) => { if (bat) thu("trung tâm điều khiển", () => roi("trung tâm điều khiển", 800)); orig(); });
+hook("SBCoverSheetPresentationManager", "_prepareForPresentationTransitionForUserGesture:", (self, orig) => { if (bat) thu("trung tâm thông báo", () => roi("trung tâm thông báo", 800)); orig(); });
+const denDau = nc => { const t = nc && nc.toLayoutState(); return coHam(t, "unlockedEnvironmentMode") ? Number(t.unlockedEnvironmentMode()) : 0; };       // 1: màn hình chính, 2: trình chuyển app, 3: app
+hook("SBFluidSwitcherViewController", "layoutStateTransitionCoordinator:transitionDidBeginWithTransitionContext:", (self, orig, dp, nc) => { orig(); if (bat) thu("rời app", () => { cheDo = denDau(nc); roi("rời app (" + cheDo + ")", 1500); }); });
+hook("SBFluidSwitcherViewController", "layoutStateTransitionCoordinator:transitionDidEndWithTransitionContext:", (self, orig, dp, nc) => { orig(); if (bat) thu("rời app", () => { cheDo = denDau(nc); if (cheDo === 3) chanRoi = Math.min(chanRoi, Date.now() + 150); }); });
+
+let dungNgo = null, nhip = 0, loiLien = 0;
 function datNhip(s) { if (s === nhip) return; nhip = s; if (dungNgo) dungNgo(); dungNgo = s ? every(s, ngo) : null; }
-function ngo() {                                              // không có bàn phím thì ngó thưa, có rồi thì ngó dày để biến mất kịp
+function ngo() {                                              // tin của iOS lo phần nhanh, đồng hồ chỉ đặt chỗ và đề phòng sót tin: nghe được tin rồi thì ngó thưa hẳn
   if (!bat) return;
   try {
     moiHoi(); const co = huong() === 1 && trongPhim(H - 130); loiLien = 0;
-    if (!co) { if (hien) giau(); tamAn = false; caoCu = 0; choOn = 0; datNhip(0.35); return; }
-    datNhip(0.12); if (tamAn) return;
-    if (!hien) { if (khoa()) { datNhip(1); return; } const cao = caoPhim(); if (cao !== choOn) { choOn = cao; return; } caoCu = cao; bay(cao); }       // đứng yên hai lần ngó mới đặt: bàn phím còn đang trượt lên
-    else if (++lan % 3 === 0 && !conNguyen(caoCu)) { const cao = caoPhim(); if (cao && cao !== caoCu) { caoCu = cao; dat(cao); } }
-  } catch (e) { if (++loiLien === 1 || loiLien === 20) log("0xKeys: canh bàn phím: " + e); if (loiLien > 20) { log("0xKeys: dừng canh, gửi log để sửa"); giau(); datNhip(0); } }
+    if (!co) { if (hien) giau(); tamAn = false; caoCu = 0; choOn = 0; datNhip(ngheDuoc ? 1.2 : 0.35); return; }
+    if (tamAn) { datNhip(0.35); return; }
+    if (!hien) {
+      if (khoa()) { datNhip(1); return; } const nay = Date.now(); datNhip(biChe() ? 0.25 : 0.12); if (nay < chanPhim || nay < chanRoi || cheCu) { choOn = 0; return; }
+      const cao = caoPhim(); if (cao !== choOn) { choOn = cao; return; } caoCu = cao; bay(cao); return;       // đứng yên hai lần ngó mới đặt: bàn phím còn đang trượt lên
+    }
+    datNhip(ngheDuoc ? 0.3 : 0.12); if (++lan % (ngheDuoc ? 1 : 3)) return;
+    if (biChe()) { tin("ẩn vì " + cheCu); giau(); return; }
+    if (!conNguyen(caoCu)) { const cao = caoPhim(); if (cao && cao !== caoCu) { caoCu = cao; dat(cao); } }
+  } catch (e) { if (++loiLien === 1 || loiLien === 20) log("0xKeys: canh bàn phím: " + e); if (loiLien > 20) { log("0xKeys: dừng canh, gửi log để sửa"); giau(true); datNhip(0); } }
 }
 
 after(1.5, () => {
   if (!thu("màn hình", () => { doKich(); return W > 0 && H > 0; }, false)) return; if (bat) datNhip(0.35);
-  thu("dò", () => log("0xKeys: " + String(dieuKhien().class()) + ": " + String(dieuKhien().class()._shortMethodDescription()).split("\n").filter(d => /keyboard|visib|height|frame/i.test(d)).map(d => d.trim().split(";")[0]).join(" | ").slice(0, 1500)));       // để bản sau khỏi phải ngó liên tục
 });
 onPrefs(() => { if (hien) thu("đặt lại", () => dat(caoCu)); });
-onSwitch(on => { bat = !!on; if (on) { loiLien = 0; if (W) datNhip(0.35); } else { datNhip(0); giau(); nhaHet(); } });
-log("0xKeys 0.3: đã chạy");
+onSwitch(on => { bat = !!on; if (on) { loiLien = 0; chanPhim = chanRoi = cheDo = 0; if (W) datNhip(0.35); } else { datNhip(0); giau(true); nhaHet(); } });
+log("0xKeys 0.4: đã chạy");

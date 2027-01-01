@@ -41,6 +41,15 @@
 
 ## 0xKeys
 
+**0.4** (1/1/2027)
+
+- Kéo trung tâm điều khiển hoặc thông báo xuống: thanh ẩn ngay, đóng lại thì hiện lại
+- Vuốt về màn hình chính: thanh mất ngay, không còn nán lại khoảng 1 giây
+- Đỡ tốn pin hơn: nghe tín hiệu bàn phím thay vì canh liên tục
+- EN: The bar hides at once under Control Center and Notification Center, and comes back after
+- EN: Going home: the bar no longer stays for about a second
+- EN: Lighter on battery: listens for the keyboard instead of checking all the time
+
 **0.3** (1/1/2027)
 
 - Quay về cách đặt của bản 0.1: đè lên hàng gợi ý từ, máy tắt gợi ý thì nằm dưới bàn phím
