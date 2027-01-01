@@ -44,6 +44,17 @@
    "file": "packages/vn.thinh.ngayamduong-1.2.3-9ffcc9db.json",
    "sha256": "9ffcc9db8576a6395439f3086865cb6ca7fdae289b7bad576b196cd82d21c377",
    "icon": "icons/vn.thinh.ngayamduong.png"
+  },
+  {
+   "id": "vn.thinh.0xshot",
+   "name": "0xShot",
+   "version": "0.1",
+   "author": "Thinh Dao",
+   "description": "Chụp một vùng màn hình. Bản thử.\n\n- Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo khung chọn vùng\n- PiP: ghim ảnh nổi trên app khác\n- Copy, Lưu ảnh, Chia sẻ\n- Bấm Nguồn + Tăng âm lượng lần nữa: chụp cả màn hình như thường\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Crop a screenshot before you take it. Press Side + Volume Up, drag the frame, then float it in PiP, copy, save or share. Press again for a normal screenshot. Test version.\n\nMới ở bản 0.1 (2/1/2027)\n- Bản đầu: khung cắt, PiP, Copy, Lưu ảnh, Chia sẻ\n\nEN\n- First version: crop frame, PiP, copy, save, share",
+   "section": "System",
+   "file": "packages/vn.thinh.0xshot-0.1-2830dc0e.json",
+   "sha256": "2830dc0e8ce2d4a99ed64758e4982d94d97361382b5a91b1a1582f57d8ad5504",
+   "icon": "icons/vn.thinh.0xshot.png"
   }
  ],
  "icon": "robot-beta.png"

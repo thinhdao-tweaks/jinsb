@@ -121,3 +121,10 @@
 **1.0** (1/1/2027)
 
 - Bản đầu tiên
+
+## 0xShot
+
+**0.1** (2/1/2027)
+
+- Bản đầu: khung cắt, PiP, Copy, Lưu ảnh, Chia sẻ
+- EN: First version: crop frame, PiP, copy, save, share

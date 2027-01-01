@@ -1,0 +1,53 @@
+{
+  "id": "vn.thinh.0xshot",
+  "name": "0xShot",
+  "version": "0.1",
+  "author": "Thinh Dao",
+  "section": "System",
+  "description": "Chụp một vùng màn hình. Bản thử.\n\n- Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo khung chọn vùng\n- PiP: ghim ảnh nổi trên app khác\n- Copy, Lưu ảnh, Chia sẻ\n- Bấm Nguồn + Tăng âm lượng lần nữa: chụp cả màn hình như thường\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Crop a screenshot before you take it. Press Side + Volume Up, drag the frame, then float it in PiP, copy, save or share. Press again for a normal screenshot. Test version.",
+  "prefs": [
+    {
+      "key": "tieng",
+      "title": "Ngôn ngữ\nLanguage",
+      "kind": "choice",
+      "options": [
+        "Theo máy / Auto",
+        "Tiếng Việt",
+        "English"
+      ],
+      "default": "Theo máy / Auto"
+    },
+    {
+      "key": "nho",
+      "title": "Nhớ vùng đã chọn lần trước\nRemember the last area",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "rung",
+      "title": "Rung nhẹ khi bấm\nHaptic feedback",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "kind": "note",
+      "title": "Cách dùng: kéo góc hoặc cạnh để đổi cỡ, kéo bên trong để dời khung, kéo bên ngoài để vẽ khung mới.\nDrag a corner or an edge to resize, inside to move, outside to draw a new frame."
+    },
+    {
+      "kind": "note",
+      "title": "Nếu Triggr Lite đang gán việc cho Nguồn + Tăng âm lượng, bỏ gán ở đó trước.\nIf Triggr Lite uses Side + Volume Up, clear it there first."
+    }
+  ],
+  "changes": [
+    {
+      "v": "0.1",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Bản đầu: khung cắt, PiP, Copy, Lưu ảnh, Chia sẻ"
+      ],
+      "en": [
+        "First version: crop frame, PiP, copy, save, share"
+      ]
+    }
+  ]
+}
