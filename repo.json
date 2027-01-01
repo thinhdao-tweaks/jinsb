@@ -27,12 +27,12 @@
   {
    "id": "vn.thinh.0xkeys",
    "name": "0xKeys",
-   "version": "0.8",
+   "version": "0.9",
    "author": "Thinh Dao",
-   "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all. Test version, portrait only.\n\nMới ở bản 0.8 (1/1/2027)\n- Tạm bỏ nút Dịch, làm sau. Còn lại như bản 0.5\n\nEN\n- The Translate button is gone for now. Otherwise the same as 0.5",
+   "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all. Test version, portrait only.\n\nMới ở bản 0.9 (1/1/2027)\n- Thanh trượt lên xuống cùng lúc với bàn phím, không còn đứng lại một nhịp\n- Bấm nút ẩn bàn phím thì thanh xuống ngay\n\nEN\n- The bar slides up and down together with the keyboard\n- Hiding the keyboard takes the bar down at once",
    "section": "System",
-   "file": "packages/vn.thinh.0xkeys-0.8-77292d23.json",
-   "sha256": "77292d236b2c69ba24afe75b278097a67805e20c3d1c662d24bdad8cb349bcb9"
+   "file": "packages/vn.thinh.0xkeys-0.9-2ee6de15.json",
+   "sha256": "2ee6de154df5d9af23d068e3236ffcae64281017d2d95a1bd1657610bfa0e006"
   },
   {
    "id": "vn.thinh.ngayamduong",

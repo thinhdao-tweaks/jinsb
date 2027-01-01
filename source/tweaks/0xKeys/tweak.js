@@ -1,4 +1,4 @@
-// 0xKeys 0.8 - thanh nút trên bàn phím: sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả. GPLv3.
+// 0xKeys 0.9 - thanh nút trên bàn phím: sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả. GPLv3.
 // Sống trong SpringBoard: một cửa sổ nhỏ nằm đè lên hàng gợi ý từ, bấm nút thì gửi phím tắt của bàn phím rời tới ô đang gõ.
 // Cách gửi phím và hỏi vùng bàn phím học theo ClipLog, cách giữ bàn phím không đổi chủ khi chạm học theo MilkyWay (jinsb, 34306).
 // Cách nghe bàn phím mở đóng, trung tâm điều khiển và lúc rời app học theo PullOver Pro và Edge Launcher của Jond_ie (https://github.com/project-dy/jinsb-repo, GPLv3).
@@ -49,7 +49,7 @@ const NUT = [
   ["Ẩn bàn phím", ["keyboard.chevron.compact.down", "chevron.down"], () => anPhim(), null],
   ["Chọn tất cả", ["checklist", "text.badge.checkmark"], () => toHop(CMD, 0x04), null],
 ];
-let cua = null, thanh = null, nut = [], hien = false, tamAn = false, lan = 0, choOn = 0, daGhi = false, deHang = false;
+let cua = null, thanh = null, nut = [], hien = false, tamAn = false, lan = 0, choOn = 0, daGhi = false, deHang = false, khungNghi = [0, 0, 0, 0], giuDen = 0, lanGiau = 0;
 const rung = () => { if (pref("rung")) try { cls("UIImpactFeedbackGenerator").alloc().initWithStyle_(0).impactOccurred(); } catch (e) { } };
 const hinh = ten => { for (const t of ten) { const h = cls("UIImage").systemImageNamed_withConfiguration_(t, cls("UIImageSymbolConfiguration").configurationWithPointSize_weight_(19, 4)); if (h) return h; } return null; };
 const bam = fn => ["v24@0:8@16", (self, orig, x) => { thu("bấm", () => fn(x)); }];
@@ -84,19 +84,23 @@ function choDat(cao) {
 }
 function dat(cao) {
   const { duoi, khung } = choDat(cao), [, , w, h] = khung, k = String(pref("nen") || ""), toi = /^Tối/.test(k) || !/^Sáng/.test(k) && Number(manChinh().traitCollection().userInterfaceStyle()) !== 1;
-  cua.setFrame_(khung); thanh.setFrame_([0, 0, w, h]); thanh.setBackgroundColor_(duoi ? cls("UIColor").clearColor() : mau(toi ? "313131" : "D5D7DD")); thanh.layer().setCornerRadius_(duoi ? 0 : 26); thanh.layer().setMaskedCorners_(3); deHang = !duoi;
+  khungNghi = khung; cua.setFrame_(khung); thanh.setFrame_([0, 0, w, h]); thanh.setBackgroundColor_(duoi ? cls("UIColor").clearColor() : mau(toi ? "313131" : "D5D7DD")); thanh.layer().setCornerRadius_(duoi ? 0 : 26); thanh.layer().setMaskedCorners_(3); deHang = !duoi;
   const o = w / nut.length, c = mau(toi ? "FFFFFF" : "1C1C1E"); nut.forEach((b, i) => { b.setFrame_([o * i, 0, o, h]); b.setTintColor_(c); });
   log("0xKeys: bàn phím cao " + cao + ", màn hình " + W + "x" + H + ", thanh ở " + khung.map(Math.round).join(",") + (duoi ? " (dưới bàn phím)" : ""));
 }
-function bay(cao) {
+// Chuyển động theo đúng nhịp của bàn phím: iOS cho biết kéo dài bao lâu và kiểu nhịp nào (7 là nhịp riêng của bàn phím).
+function cung(giay, nhipDieu, viec) { const V = cls("UIView"); V.beginAnimations_context_(null, null); V.setAnimationBeginsFromCurrentState_(true); V.setAnimationDuration_(giay); V.setAnimationCurve_(nhipDieu); viec(); V.commitAnimations(); }
+function bay(cao, truot) {                                    // truot: [giây, nhịp] = trượt từ đáy lên cùng bàn phím; không có thì hiện mờ dần tại chỗ
   const c = canhNay(); if (!c) return; if (!cua) dung(c); else if (!c.isEqual_(cua.windowScene())) cua.setWindowScene_(c);
-  thoiNhuong(); dat(cao); thu("canh phím", () => canhCham(true)); const V = cls("UIView"); cua.setUserInteractionEnabled_(true); if (cua.isHidden()) cua.setAlpha_(0); cua.setHidden_(false); hien = true;
-  V.beginAnimations_context_(null, null); V.setAnimationDuration_(0.12); cua.setAlpha_(1); V.commitAnimations();
+  const [x, y, w, h] = cua.frame(), dangXuong = truot && !cua.isHidden(); thoiNhuong(); dat(cao); thu("canh phím", () => canhCham(true)); cua.setUserInteractionEnabled_(true); hien = true;
+  if (truot) { const k = khungNghi; cua.setFrame_(dangXuong ? [x, y, w, h] : [k[0], k[1] + cao, k[2], k[3]]); cua.setAlpha_(1); cua.setHidden_(false); cung(truot[0], truot[1], () => cua.setFrame_(k)); }
+  else { if (cua.isHidden()) cua.setAlpha_(0); cua.setHidden_(false); cung(0.12, 0, () => cua.setAlpha_(1)); }
   if (!daGhi) { daGhi = true; thu("cấp cửa sổ", () => { const b = dieuKhien(); log("0xKeys: cửa sổ bàn phím cấp " + (coHam(b, "hostingWindow") && b.hostingWindow() ? b.hostingWindow().windowLevel() : "không rõ") + ", thanh cấp " + cua.windowLevel()); }); }
 }
-function giau(ngay) {                                         // mờ nhanh rồi mất; từ lúc này không nhận chạm nữa
-  choOn = 0; if (!cua || !hien) { hien = false; return; } hien = false; thu("canh phím", () => canhCham(false)); cua.setUserInteractionEnabled_(false); if (ngay) { cua.setHidden_(true); return; }
-  const V = cls("UIView"); V.beginAnimations_context_(null, null); V.setAnimationDuration_(0.1); cua.setAlpha_(0); V.commitAnimations(); after(0.12, () => { if (!hien) cua.setHidden_(true); });
+function giau(ngay, truot) {                                  // truot: trượt xuống cùng bàn phím; không có thì mờ nhanh. Từ lúc này không nhận chạm nữa
+  choOn = 0; giuDen = 0; if (!cua || !hien) { hien = false; return; } hien = false; thu("canh phím", () => canhCham(false)); cua.setUserInteractionEnabled_(false); if (ngay) { cua.setHidden_(true); return; }
+  const k = khungNghi, l = ++lanGiau; if (truot) cung(truot[0], truot[1], () => cua.setFrame_([k[0], k[1] + (caoCu || 346), k[2], k[3]])); else cung(0.08, 0, () => cua.setAlpha_(0));
+  after((truot ? truot[0] : 0.08) + 0.03, () => { if (!hien && l === lanGiau) cua.setHidden_(true); });
 }
 
 // ---------------- nhường chỗ cho chữ phóng to và bảng chọn dấu ----------------
@@ -150,9 +154,10 @@ function muon() {                                             // một ô gõ v�
   cuaMuon.setHidden_(false); cuaMuon.makeKeyWindow(); oMuon.becomeFirstResponder(); after(0.35, () => thu("trả tiêu điểm", tra));
 }
 function anPhim() {
-  if (dangAn) return; dangAn = true; const thuTu = trung >= 0 ? [trung] : CACH.map((_, i) => i);
+  if (dangAn) return; dangAn = true; chanPhim = Date.now() + 1100; after(0.02, () => { if (hien) giau(false, [0.25, 7]); });       // xuống cùng lúc với bàn phím, khỏi chờ iOS báo lại
+  const thuTu = trung >= 0 ? [trung] : CACH.map((_, i) => i);
   const buoc = k => {
-    if (k >= thuTu.length) { dangAn = false; trung = -1; log("0xKeys: chưa cách nào ẩn được bàn phím"); return; }
+    if (k >= thuTu.length) { dangAn = false; trung = -1; chanPhim = 0; log("0xKeys: chưa cách nào ẩn được bàn phím"); return; }
     const i = thuTu[k]; thu(CACH[i][0], CACH[i][1]);
     after(0.9, () => { if (thu("ngó bàn phím", () => { moiHoi(); return trongPhim(H - 130); }, true)) { log("0xKeys: không ẩn được bằng " + CACH[i][0]); buoc(k + 1); } else { dangAn = false; trung = i; log("0xKeys: ẨN ĐƯỢC bằng " + CACH[i][0]); } });
   };
@@ -180,14 +185,30 @@ function biChe() {                                            // tên thứ đan
 }
 function roi(vi, cho) { chanRoi = Date.now() + cho; if (hien) { tin("ẩn vì " + vi); giau(); } if (nhip) datNhip(0.12); }
 
+// Bàn phím sắp lên hay xuống: trượt cùng nó. Hai nguồn tin, nguồn nào tới trước thì theo nguồn đó.
+//   thông báo UIKeyboardWill... của UIKit: SpringBoard nhận cho bàn phím của mọi app, có sẵn thời gian và nhịp
+//   bộ điều phối bàn phím (arbiter): chỉ có vị trí
+const daNghe = new Set();
+function tinPhim(nguon, mo, cao, giay, nhipDieu) {
+  if (!bat || !W) return; if (!daNghe.has(nguon)) { daNghe.add(nguon); ngheDuoc = true; log("0xKeys: nghe được tin bàn phím từ " + nguon); }
+  const truot = [giay >= 0.05 && giay < 1 ? giay : 0.25, nhipDieu >= 0 && nhipDieu <= 7 ? nhipDieu : 7];
+  if (!mo) { if (hien) tin("xuống theo " + nguon + ", " + truot.join(" ")); chanPhim = Date.now() + 1200; tamAn = false; giau(false, truot); datNhip(0.12); return; }
+  chanPhim = 0; datNhip(0.12); if (tamAn || huong() !== 1 || cao < 200 || cao > H * 0.6) return;
+  if (hien) { if (Math.abs(cao - caoCu) > 1.5 && Date.now() > giuDen) { giuDen = Date.now() + 500; const t = cua.frame(); caoCu = cao; dat(cao); cua.setFrame_(t); cung(truot[0], truot[1], () => cua.setFrame_(khungNghi)); } return; }
+  if (Date.now() < chanRoi || khoa() || biChe()) return; tin("lên theo " + nguon + ", cao " + cao + ", " + truot.join(" ")); giuDen = Date.now() + 700; caoCu = cao; bay(cao, truot);
+}
+const trongTin = (tb, k) => { const v = tb.call("valueForKeyPath:", "userInfo." + k); return v === null || v === undefined || typeof v === "number" || Array.isArray(v) ? v : coHam(v, "CGRectValue") ? v.CGRectValue() : coHam(v, "doubleValue") ? v.doubleValue() : null; };
+function tuThongBao(tb, kieu) {                               // kieu: 1 sắp hiện, -1 sắp ẩn, 0 đổi khung
+  const f = trongTin(tb, "UIKeyboardFrameEndUserInfoKey"); if (!Array.isArray(f) && kieu >= 0) return; const day = f ? f[1] : H, cao = f ? Math.round(Math.min(f[3], H - f[1])) : 0, mo = kieu < 0 ? false : day < H - 100 && f[3] > 100;
+  if (kieu === 1 && !mo) return; tinPhim("thông báo", mo, cao, Number(trongTin(tb, "UIKeyboardAnimationDurationUserInfoKey")), Number(trongTin(tb, "UIKeyboardAnimationCurveUserInfoKey")));
+}
+const Nghe = newClass("OxKeysListener", "NSObject", { "ok_len:": bam(tb => tuThongBao(tb, 1)), "ok_xuong:": bam(tb => tuThongBao(tb, -1)), "ok_doi:": bam(tb => tuThongBao(tb, 0)) }), tai = Nghe.alloc().init();
+thu("nghe thông báo", () => { const tt = cls("NSNotificationCenter").defaultCenter(); for (const [h, t] of [["ok_doi:", "UIKeyboardWillChangeFrameNotification"], ["ok_len:", "UIKeyboardWillShowNotification"], ["ok_xuong:", "UIKeyboardWillHideNotification"]]) tt.addObserver_selector_name_object_(tai, h, t, null); });
 hook("_UIKeyboardArbiterClientInputDestination", "_didHandleKeyboardClientChange:shouldConsiderSnapshottingKeyboard:isLocalEvent:", (self, orig, tt) => {
-  const kq = orig();
-  if (bat && tt) thu("tin bàn phím", () => {
-    const mo = !!tt.keyboardOnScreen(), f = tt.keyboardPosition() || []; if (!ngheDuoc) { ngheDuoc = true; log("0xKeys: nghe được tin bàn phím"); } tin("bàn phím " + (mo ? "mở " : "đóng ") + Array.from(f).map(Math.round).join(","));
-    if (mo) { chanPhim = 0; datNhip(0.12); } else { chanPhim = Date.now() + 1500; tamAn = false; if (hien) giau(); }
-  });
-  return kq;
+  const kq = orig(); if (bat && tt) thu("tin bàn phím", () => { const f = tt.keyboardPosition() || [0, 0, 0, 0]; if (!tt.isFloating()) tinPhim("bộ điều phối", !!tt.keyboardOnScreen(), Math.round(f[3]), 0, 7); }); return kq;
 });
+// Không nghe được gì thì ghi lại tên các hàm liên quan, để bản sau tìm đường khác.
+after(25, () => { if (bat && !daNghe.size && daGhi) for (const t of ["SBInputUISceneController", "_UIRemoteKeyboards", "SBKeyboardFocusCoordinator"]) thu("dò " + t, () => { const k = cls(t); log("0xKeys: chưa nghe được tin. " + t + ": " + (k ? String(k._shortMethodDescription()).split("\n").filter(d => /keyboard|visib|height|frame|settings/i.test(d)).map(d => d.trim().split(";")[0]).join(" | ").slice(0, 1500) : "không có")); }); });
 hook("SBControlCenterController", "_willPresent", (self, orig) => { if (bat) thu("trung tâm điều khiển", () => roi("trung tâm điều khiển", 800)); orig(); });
 hook("SBCoverSheetPresentationManager", "_prepareForPresentationTransitionForUserGesture:", (self, orig) => { if (bat) thu("trung tâm thông báo", () => roi("trung tâm thông báo", 800)); orig(); });
 const denDau = nc => { const t = nc && nc.toLayoutState(); return coHam(t, "unlockedEnvironmentMode") ? Number(t.unlockedEnvironmentMode()) : 0; };       // 1: màn hình chính, 2: trình chuyển app, 3: app
@@ -198,6 +219,7 @@ let dungNgo = null, nhip = 0, loiLien = 0;
 function datNhip(s) { if (s === nhip) return; nhip = s; if (dungNgo) dungNgo(); dungNgo = s ? every(s, ngo) : null; }
 function ngo() {                                              // tin của iOS lo phần nhanh, đồng hồ chỉ đặt chỗ và đề phòng sót tin: nghe được tin rồi thì ngó thưa hẳn
   if (!bat) return;
+  if (Date.now() < giuDen) return;                            // đang trượt: để yên
   try {
     moiHoi(); const co = huong() === 1 && trongPhim(H - 130); loiLien = 0;
     if (!co) { if (hien) giau(); tamAn = false; caoCu = 0; choOn = 0; datNhip(ngheDuoc ? 1.2 : 0.35); return; }
@@ -217,4 +239,4 @@ after(1.5, () => {
 });
 onPrefs(() => { if (hien) thu("đặt lại", () => { thoiNhuong(); dat(caoCu); canhCham(true); cua.setAlpha_(1); }); });
 onSwitch(on => { bat = !!on; if (on) { loiLien = 0; chanPhim = chanRoi = cheDo = 0; if (W) datNhip(0.35); } else { datNhip(0); giau(true); nhaHet(); } });
-log("0xKeys 0.8: đã chạy");
+log("0xKeys 0.9: đã chạy");

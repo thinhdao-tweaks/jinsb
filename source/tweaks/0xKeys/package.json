@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xkeys",
   "name": "0xKeys",
-  "version": "0.8",
+  "version": "0.9",
   "author": "Thinh Dao",
   "section": "System",
   "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all. Test version, portrait only.",
@@ -62,6 +62,18 @@
     }
   ],
   "changes": [
+    {
+      "v": "0.9",
+      "ngay": "1/1/2027",
+      "moi": [
+        "Thanh trượt lên xuống cùng lúc với bàn phím, không còn đứng lại một nhịp",
+        "Bấm nút ẩn bàn phím thì thanh xuống ngay"
+      ],
+      "en": [
+        "The bar slides up and down together with the keyboard",
+        "Hiding the keyboard takes the bar down at once"
+      ]
+    },
     {
       "v": "0.8",
       "ngay": "1/1/2027",

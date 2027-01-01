@@ -41,6 +41,13 @@
 
 ## 0xKeys
 
+**0.9** (1/1/2027)
+
+- Thanh trượt lên xuống cùng lúc với bàn phím, không còn đứng lại một nhịp
+- Bấm nút ẩn bàn phím thì thanh xuống ngay
+- EN: The bar slides up and down together with the keyboard
+- EN: Hiding the keyboard takes the bar down at once
+
 **0.8** (1/1/2027)
 
 - Tạm bỏ nút Dịch, làm sau. Còn lại như bản 0.5
