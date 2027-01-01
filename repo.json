@@ -27,12 +27,12 @@
   {
    "id": "vn.thinh.0xkeys",
    "name": "0xKeys",
-   "version": "0.2",
+   "version": "0.3",
    "author": "Thinh Dao",
-   "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả\n- Nằm ngay trên hàng phím. Máy bật gợi ý từ thì đè lên hàng gợi ý\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Giữ nút Dán: mở 0xClip\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons above the keys: copy, paste, undo, redo, hide keyboard, select all. Test version, portrait only.\n\nMới ở bản 0.2 (1/1/2027)\n- Máy tắt gợi ý từ: thanh nằm ở dải trống ngay trên hàng phím, không còn nhảy xuống dưới\n\nEN\n- With predictive text off, the bar sits in the empty strip right above the keys",
+   "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Giữ nút Dán: mở 0xClip\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all. Test version, portrait only.\n\nMới ở bản 0.3 (1/1/2027)\n- Quay về cách đặt của bản 0.1: đè lên hàng gợi ý từ, máy tắt gợi ý thì nằm dưới bàn phím\n\nEN\n- Back to the 0.1 layout: over the suggestion row, or below the keys with predictive text off",
    "section": "System",
-   "file": "packages/vn.thinh.0xkeys-0.2-c472eba5.json",
-   "sha256": "c472eba5da710152e49ddad5ea181bba1043b720745f045e249b464d6904d48a"
+   "file": "packages/vn.thinh.0xkeys-0.3-db0b11c1.json",
+   "sha256": "db0b11c17e62621052e8dcba32df654f4e2beb9c2113a81f5fca56e48e63a981"
   },
   {
    "id": "vn.thinh.ngayamduong",

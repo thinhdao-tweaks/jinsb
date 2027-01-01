@@ -41,6 +41,11 @@
 
 ## 0xKeys
 
+**0.3** (1/1/2027)
+
+- Quay về cách đặt của bản 0.1: đè lên hàng gợi ý từ, máy tắt gợi ý thì nằm dưới bàn phím
+- EN: Back to the 0.1 layout: over the suggestion row, or below the keys with predictive text off
+
 **0.2** (1/1/2027)
 
 - Máy tắt gợi ý từ: thanh nằm ở dải trống ngay trên hàng phím, không còn nhảy xuống dưới
