@@ -41,6 +41,15 @@
 
 ## 0xKeys
 
+**0.5** (1/1/2027)
+
+- Bấm hoặc giữ phím ở hàng trên: thanh tự nhường chỗ, không che chữ phóng to và bảng chọn dấu nữa
+- Màu nền tối khớp với bàn phím
+- Nút Dán chỉ còn dán, bỏ thao tác nhấn giữ mở 0xClip
+- EN: The bar makes room for the key popups and the accent menu of the top rows
+- EN: Dark background matches the keyboard
+- EN: Paste only pastes now: holding it no longer opens 0xClip
+
 **0.4** (1/1/2027)
 
 - Kéo trung tâm điều khiển hoặc thông báo xuống: thanh ẩn ngay, đóng lại thì hiện lại
