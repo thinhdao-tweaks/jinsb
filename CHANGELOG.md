@@ -39,6 +39,13 @@
 
 - Bản đầu tiên
 
+## 0xKeys
+
+**0.1** (1/1/2027)
+
+- Bản thử đầu tiên: 6 nút trên hàng gợi ý từ
+- EN: First test version: 6 buttons over the suggestion row
+
 ## 0xLunar
 
 **1.2.3** (1/1/2027)
