@@ -1,0 +1,71 @@
+{
+  "id": "vn.thinh.huyhieumau",
+  "name": "0xBadge",
+  "version": "1.1.1",
+  "author": "Thinh Dao, YV5B0, Jond_ie",
+  "section": "Home Screen",
+  "description": "Badge thông báo theo màu từng app.\n\n- Giữ nguyên số, chỉ đổi màu nền\n- Có sẵn màu cho hơn 300 app, còn lại lấy từ icon\n- Tự nhập được mã hex cho vài app\n- Folder theo màu app bên trong\n\nXung đột: dotto+ và các tweak badge khác (tắt trước khi bật)\nBase: Badges Couleur FR của YV5B0, dotto+ của Jond_ie (GPLv3)",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "Tắt dotto+ và các tweak huy hiệu khác trước khi dùng. Màu là mã 6 ký tự, ví dụ 0068FF."
+    },
+    {
+      "key": "zalo",
+      "title": "Zalo",
+      "kind": "text",
+      "default": "0068FF"
+    },
+    {
+      "key": "lark",
+      "title": "Lark",
+      "kind": "text",
+      "default": "00A98F"
+    },
+    {
+      "key": "office",
+      "title": "1Office",
+      "kind": "text",
+      "default": "F26522"
+    },
+    {
+      "key": "dpos",
+      "title": "DPOS",
+      "kind": "text",
+      "default": "B5179E"
+    },
+    {
+      "key": "mbbank",
+      "title": "MB Bank",
+      "kind": "text",
+      "default": "1B2FD0"
+    },
+    {
+      "key": "tuDong",
+      "title": "Mọi app khác: lấy màu từ icon",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "lisible",
+      "title": "Làm tối màu quá sáng cho dễ đọc số",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "thuMuc",
+      "title": "Thư mục theo màu app bên trong",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "kind": "note",
+      "title": "Icon chỉ có đen, trắng, xám thì huy hiệu giữ màu đỏ."
+    }
+  ],
+  "changes": [
+    {"v": "1.1.1", "ngay": "1/1/2027", "moi": []},
+    {"v": "1.1", "ngay": "1/1/2027", "moi": ["App nào cũng có màu, app lạ lấy màu từ icon"]},
+    {"v": "1.0", "ngay": "1/1/2027", "moi": ["Bản đầu tiên"]}
+  ]
+}

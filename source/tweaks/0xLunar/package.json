@@ -1,0 +1,86 @@
+{
+  "id": "vn.thinh.ngayamduong",
+  "name": "0xLunar",
+  "version": "1.2.3",
+  "author": "Thinh Dao, YV5B0",
+  "section": "Status Bar",
+  "description": "Âm lịch trên status bar, ngay dưới đồng hồ.\n\n- Format: CN, 9/11 - 20/9. Có 5 kiểu để đổi\n- Chỉnh được cỡ giờ, cỡ ngày và vị trí\n- Font theo máy đang dùng\n- Tính offline, có tháng nhuận\n\nXung đột: 2nd, 2nd Clock Fix (tắt trước khi bật)\nBase: Heure et Date FR của YV5B0 (GPLv3)",
+  "prefs": [
+    {
+      "kind": "note",
+      "title": "Tắt 2nd và 2nd Clock Fix trước khi dùng, sau đó đóng hẳn jinsb, mở lại và Inject."
+    },
+    {
+      "key": "kieu",
+      "title": "Kiểu ngày",
+      "kind": "choice",
+      "default": "CN, 9/11 - 20/9",
+      "options": [
+        "CN, 9/11 - 20/9",
+        "CN, 09/11 - 20/09",
+        "CN, 9/11 (20/9 ÂL)",
+        "CN, 9/11/2025 - 20/9",
+        "CN, 9/11"
+      ]
+    },
+    {
+      "key": "thu",
+      "title": "Cách ghi thứ",
+      "kind": "choice",
+      "default": "T6",
+      "options": [
+        "T6",
+        "Thứ 6",
+        "Không hiện"
+      ]
+    },
+    {
+      "key": "coGio",
+      "title": "Cỡ giờ",
+      "kind": "slider",
+      "default": 19,
+      "min": 8,
+      "max": 36,
+      "step": 0.5
+    },
+    {
+      "key": "coNgay",
+      "title": "Cỡ ngày",
+      "kind": "slider",
+      "default": 10.5,
+      "min": 5,
+      "max": 24,
+      "step": 0.5
+    },
+    {
+      "key": "ngang",
+      "title": "Trái (−) / phải (+)",
+      "kind": "slider",
+      "default": 0,
+      "min": -60,
+      "max": 60,
+      "step": 1
+    },
+    {
+      "key": "doc",
+      "title": "Lên (−) / xuống (+)",
+      "kind": "slider",
+      "default": 0,
+      "min": -20,
+      "max": 20,
+      "step": 1
+    },
+    {
+      "kind": "note",
+      "title": "Tháng nhuận có chữ N, ví dụ 15/6N."
+    }
+  ],
+  "changes": [
+    {"v": "1.2.3", "ngay": "1/1/2027", "moi": []},
+    {"v": "1.2.2", "ngay": "1/1/2027", "moi": ["Sửa lỗi DuoBar mất % pin, Wi-Fi và sóng khi ở trong app"]},
+    {"v": "1.2.1", "ngay": "1/1/2027", "moi": []},
+    {"v": "1.2", "ngay": "1/1/2027", "moi": ["Dời được đồng hồ trái phải, lên xuống"]},
+    {"v": "1.1", "ngay": "1/1/2027", "moi": ["Cỡ giờ và cỡ ngày chỉnh to hơn được"]},
+    {"v": "1.0", "ngay": "1/1/2027", "moi": ["Bản đầu tiên"]}
+  ]
+}

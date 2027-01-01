@@ -1,0 +1,144 @@
+{
+  "id": "vn.thinh.0xclip",
+  "name": "0xClip",
+  "version": "1.2",
+  "author": "Thinh Dao",
+  "section": "System",
+  "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Nhấn giữ để xem đầy đủ, sửa hoặc mở PiP nổi trên app khác\n- Vuốt từ bàn phím lên để mở, chạm để dán, chạm ra ngoài để đóng\n- Tự trả lời popup “Cho phép dán”\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Clipboard history for text, links and images. Swipe up from the keyboard to open, tap to paste, hold to read, edit or float an item in PiP. English panel, no “Allow Paste” question.",
+  "prefs": [
+    {
+      "key": "tieng",
+      "title": "Ngôn ngữ trong bảng\nLanguage of the panel",
+      "kind": "choice",
+      "options": [
+        "Theo máy / Auto",
+        "Tiếng Việt",
+        "English"
+      ],
+      "default": "Theo máy / Auto"
+    },
+    {
+      "key": "mo",
+      "title": "Cách mở\nHow to open",
+      "kind": "choice",
+      "options": [
+        "Vuốt lên từ bàn phím / Keyboard",
+        "Mép phải / Right edge",
+        "Mép trái / Left edge"
+      ],
+      "default": "Vuốt lên từ bàn phím / Keyboard"
+    },
+    {
+      "key": "nut",
+      "title": "Mở bằng nút tác vụ (chọn ClipLog trong RealActionButton)\nOpen with the Action button (pick ClipLog in RealActionButton)",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "chu",
+      "title": "Lưu chữ\nSave text",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "link",
+      "title": "Lưu link\nSave links",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "anh",
+      "title": "Lưu ảnh\nSave images",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "soMuc",
+      "title": "Số mục giữ lại (không tính mục ghim và yêu thích)\nItems to keep (pinned and favorites not counted)",
+      "kind": "slider",
+      "min": 20,
+      "max": 500,
+      "step": 10,
+      "default": 200
+    },
+    {
+      "key": "dan",
+      "title": "Chạm vào mục là dán luôn\nTap an item to paste it",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "hoi",
+      "title": "Không hỏi “Cho phép dán” khi lưu và dán\nNo “Allow Paste” question when saving and pasting",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "moiApp",
+      "title": "Mọi app khác: cũng không hỏi\nAll other apps: no question either",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "kieu",
+      "title": "Cách hiện danh sách\nList style",
+      "kind": "choice",
+      "options": [
+        "Dễ đọc / Comfortable",
+        "Gọn / Compact"
+      ],
+      "default": "Dễ đọc / Comfortable"
+    },
+    {
+      "key": "coChu",
+      "title": "Cỡ chữ nội dung\nText size",
+      "kind": "slider",
+      "min": 13,
+      "max": 26,
+      "step": 1,
+      "default": 17
+    },
+    {
+      "key": "soDong",
+      "title": "Số dòng hiện mỗi mục (kiểu Dễ đọc)\nLines per item (Comfortable style)",
+      "kind": "slider",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "key": "nen",
+      "title": "Màu nền\nAppearance",
+      "kind": "choice",
+      "options": [
+        "Theo máy / Auto",
+        "Luôn tối / Dark",
+        "Luôn sáng / Light"
+      ],
+      "default": "Theo máy / Auto"
+    },
+    {
+      "kind": "note",
+      "title": "Vuốt dài từ bàn phím lên để mở, chạm ra ngoài để đóng. Nhấn giữ một mục để xem đầy đủ, sửa hoặc mở PiP. Vuốt một mục sang trái để xóa. Nút xóa chỉ xóa mục trong thẻ đang xem và luôn chừa mục đã ghim.\nLong swipe up from the keyboard to open, tap outside to close. Hold an item to read it in full, edit it or open it in PiP. Swipe an item left to delete it. Delete only affects the current tab and never pinned items."
+    },
+    {
+      "kind": "note",
+      "title": "Chỉ nên bật một tweak clipboard, để một cú vuốt không mở hai bảng.\nKeep only one clipboard tweak on, or one swipe opens two panels."
+    },
+    {
+      "kind": "note",
+      "title": "Nội dung copy được lưu ngay trên máy, không mã hóa. Trình quản lý mật khẩu có đánh dấu riêng thì được bỏ qua, còn mật khẩu hay OTP copy từ app thường vẫn bị lưu.\nCopies stay on this iPhone, not encrypted. Marked passwords from password managers are skipped; passwords and codes copied from other apps are saved."
+    },
+    {
+      "kind": "note",
+      "title": "Bật “Mọi app khác” thì app đang mở đọc được thứ bạn vừa copy mà không hỏi.\nWith “All other apps” on, the open app can read what you copied without asking."
+    }
+  ],
+  "changes": [
+    {"v": "1.2", "ngay": "1/1/2027", "moi": ["Thêm tiếng Anh, mặc định theo ngôn ngữ máy", "Chạm ra ngoài bảng để đóng", "PiP: nhấn giữ một mục, bấm PiP để nội dung nổi trên app khác. Kéo đi được, có 3 cỡ"], "en": ["English panel, follows the system language", "Tap outside to close", "PiP: hold an item, then tap PiP to float it over other apps. Draggable, 3 sizes"]},
+    {"v": "1.1", "ngay": "1/1/2027", "moi": ["Danh sách dễ đọc hơn: chữ to, hiện 3 dòng, link hiện tên trang trước", "Nhấn giữ một mục để xem đầy đủ, sửa, copy hoặc dán", "Thêm cài đặt cỡ chữ và số dòng"]},
+    {"v": "1.0.1", "ngay": "1/1/2027", "moi": []},
+    {"v": "1.0", "ngay": "1/1/2027", "moi": ["Bản đầu tiên"]}
+  ]
+}

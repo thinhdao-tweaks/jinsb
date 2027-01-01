@@ -1,0 +1,40 @@
+{
+ "name": "Thinh Dao",
+ "description": "Tweak làm theo yêu cầu, cài đặt tiếng Việt.",
+ "packages": [
+  {
+   "id": "vn.thinh.huyhieumau",
+   "name": "0xBadge",
+   "version": "1.1.1",
+   "author": "Thinh Dao, YV5B0, Jond_ie",
+   "description": "Badge thông báo theo màu từng app.\n\n- Giữ nguyên số, chỉ đổi màu nền\n- Có sẵn màu cho hơn 300 app, còn lại lấy từ icon\n- Tự nhập được mã hex cho vài app\n- Folder theo màu app bên trong\n\nXung đột: dotto+ và các tweak badge khác (tắt trước khi bật)\nBase: Badges Couleur FR của YV5B0, dotto+ của Jond_ie (GPLv3)\n\nMới ở bản 1.1 (1/1/2027)\n- App nào cũng có màu, app lạ lấy màu từ icon",
+   "section": "Home Screen",
+   "file": "packages/vn.thinh.huyhieumau-1.1.1-e6ec23aa.json",
+   "sha256": "e6ec23aa911d59616a5871105c188a3231a3aeca6872d05e906840e86ffa6574",
+   "icon": "icons/vn.thinh.huyhieumau.png"
+  },
+  {
+   "id": "vn.thinh.0xclip",
+   "name": "0xClip",
+   "version": "1.2",
+   "author": "Thinh Dao",
+   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Nhấn giữ để xem đầy đủ, sửa hoặc mở PiP nổi trên app khác\n- Vuốt từ bàn phím lên để mở, chạm để dán, chạm ra ngoài để đóng\n- Tự trả lời popup “Cho phép dán”\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Clipboard history for text, links and images. Swipe up from the keyboard to open, tap to paste, hold to read, edit or float an item in PiP. English panel, no “Allow Paste” question.\n\nMới ở bản 1.2 (1/1/2027)\n- Thêm tiếng Anh, mặc định theo ngôn ngữ máy\n- Chạm ra ngoài bảng để đóng\n- PiP: nhấn giữ một mục, bấm PiP để nội dung nổi trên app khác. Kéo đi được, có 3 cỡ\n\nEN\n- English panel, follows the system language\n- Tap outside to close\n- PiP: hold an item, then tap PiP to float it over other apps. Draggable, 3 sizes",
+   "section": "System",
+   "file": "packages/vn.thinh.0xclip-1.2-a141f076.json",
+   "sha256": "a141f0765d2b1eb037a9ed5f35db62ce96b54a4c0fc12087f2875fe25342d73a",
+   "icon": "icons/vn.thinh.0xclip.png"
+  },
+  {
+   "id": "vn.thinh.ngayamduong",
+   "name": "0xLunar",
+   "version": "1.2.3",
+   "author": "Thinh Dao, YV5B0",
+   "description": "Âm lịch trên status bar, ngay dưới đồng hồ.\n\n- Format: CN, 9/11 - 20/9. Có 5 kiểu để đổi\n- Chỉnh được cỡ giờ, cỡ ngày và vị trí\n- Font theo máy đang dùng\n- Tính offline, có tháng nhuận\n\nXung đột: 2nd, 2nd Clock Fix (tắt trước khi bật)\nBase: Heure et Date FR của YV5B0 (GPLv3)\n\nMới ở bản 1.2.2 (1/1/2027)\n- Sửa lỗi DuoBar mất % pin, Wi-Fi và sóng khi ở trong app",
+   "section": "Status Bar",
+   "file": "packages/vn.thinh.ngayamduong-1.2.3-9ffcc9db.json",
+   "sha256": "9ffcc9db8576a6395439f3086865cb6ca7fdae289b7bad576b196cd82d21c377",
+   "icon": "icons/vn.thinh.ngayamduong.png"
+  }
+ ],
+ "icon": "robot.png"
+}
