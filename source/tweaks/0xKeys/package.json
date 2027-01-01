@@ -1,21 +1,20 @@
 {
   "id": "vn.thinh.0xkeys",
   "name": "0xKeys",
-  "version": "0.1",
+  "version": "0.2",
   "author": "Thinh Dao",
   "section": "System",
-  "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Giữ nút Dán: mở 0xClip\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all. Test version, portrait only.",
+  "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả\n- Nằm ngay trên hàng phím. Máy bật gợi ý từ thì đè lên hàng gợi ý\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Giữ nút Dán: mở 0xClip\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons above the keys: copy, paste, undo, redo, hide keyboard, select all. Test version, portrait only.",
   "prefs": [
     {
       "key": "viTri",
       "title": "Vị trí thanh nút\nPosition",
       "kind": "choice",
       "options": [
-        "Tự chọn / Auto",
-        "Hàng gợi ý / Suggestion row",
+        "Trên hàng phím / Above the keys",
         "Dưới bàn phím / Below the keys"
       ],
-      "default": "Tự chọn / Auto"
+      "default": "Trên hàng phím / Above the keys"
     },
     {
       "key": "lech",
@@ -28,7 +27,7 @@
     },
     {
       "key": "day",
-      "title": "Chiều cao thanh\nBar height",
+      "title": "Chiều cao thanh khi đè hàng gợi ý\nBar height over the suggestion row",
       "kind": "slider",
       "min": 32,
       "max": 56,
@@ -54,14 +53,29 @@
     },
     {
       "kind": "note",
-      "title": "Hàng gợi ý có lúc hiện mã OTP hoặc mật khẩu để điền nhanh. Khi cần, vuốt thanh xuống để thấy lại hàng đó.\nThe row under the bar also shows codes and passwords to fill in. Swipe the bar down to see it."
-    },
-    {
-      "kind": "note",
-      "title": "Chế độ Tự chọn: máy tắt gợi ý từ thì thanh nằm dưới bàn phím, giữa quả địa cầu và micro.\nAuto: with predictive text off, the bar sits below the keys."
+      "title": "Khi bật gợi ý từ, hàng đó có lúc hiện mã OTP hoặc mật khẩu để điền nhanh. Vuốt thanh xuống để thấy lại.\nWith predictive text on, the row under the bar also shows codes and passwords. Swipe the bar down to see it."
     }
   ],
   "changes": [
-    {"v": "0.1", "ngay": "1/1/2027", "moi": ["Bản thử đầu tiên: 6 nút trên hàng gợi ý từ"], "en": ["First test version: 6 buttons over the suggestion row"]}
+    {
+      "v": "0.2",
+      "ngay": "1/1/2027",
+      "moi": [
+        "Máy tắt gợi ý từ: thanh nằm ở dải trống ngay trên hàng phím, không còn nhảy xuống dưới"
+      ],
+      "en": [
+        "With predictive text off, the bar sits in the empty strip right above the keys"
+      ]
+    },
+    {
+      "v": "0.1",
+      "ngay": "1/1/2027",
+      "moi": [
+        "Bản thử đầu tiên: 6 nút trên hàng gợi ý từ"
+      ],
+      "en": [
+        "First test version: 6 buttons over the suggestion row"
+      ]
+    }
   ]
 }

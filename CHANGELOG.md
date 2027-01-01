@@ -41,6 +41,11 @@
 
 ## 0xKeys
 
+**0.2** (1/1/2027)
+
+- Máy tắt gợi ý từ: thanh nằm ở dải trống ngay trên hàng phím, không còn nhảy xuống dưới
+- EN: With predictive text off, the bar sits in the empty strip right above the keys
+
 **0.1** (1/1/2027)
 
 - Bản thử đầu tiên: 6 nút trên hàng gợi ý từ
