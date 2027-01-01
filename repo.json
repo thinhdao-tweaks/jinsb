@@ -48,12 +48,12 @@
   {
    "id": "vn.thinh.0xshot",
    "name": "0xShot",
-   "version": "0.1",
+   "version": "0.2",
    "author": "Thinh Dao",
-   "description": "Chụp một vùng màn hình. Bản thử.\n\n- Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo khung chọn vùng\n- PiP: ghim ảnh nổi trên app khác\n- Copy, Lưu ảnh, Chia sẻ\n- Bấm Nguồn + Tăng âm lượng lần nữa: chụp cả màn hình như thường\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Crop a screenshot before you take it. Press Side + Volume Up, drag the frame, then float it in PiP, copy, save or share. Press again for a normal screenshot. Test version.\n\nMới ở bản 0.1 (2/1/2027)\n- Bản đầu: khung cắt, PiP, Copy, Lưu ảnh, Chia sẻ\n\nEN\n- First version: crop frame, PiP, copy, save, share",
+   "description": "Chụp một vùng màn hình, chụp dài cả trang. Bản thử.\n\n- Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo tay tới đâu chọn tới đó\n- Chụp dài: trang tự cuộn rồi ghép thành một ảnh\n- PiP: ghim ảnh nổi trên app khác, kéo góc để đổi cỡ\n- Copy, Lưu ảnh, Chia sẻ\n- Bấm Nguồn để thoát, không khóa máy\n- Bấm Nguồn + Tăng âm lượng lần nữa: chụp cả màn hình như thường\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Crop a screenshot before you take it, or capture a whole scrolling page. Press Side + Volume Up and drag over the area, then float it in PiP, copy, save or share. Press Side to leave. Press Side + Volume Up again for a normal screenshot. Test version.\n\nMới ở bản 0.2 (2/1/2027)\n- Kéo tay tới đâu chọn vùng tới đó, mở ra không còn khung sẵn\n- Chụp dài: trang tự cuộn, ghép thành một ảnh\n- PiP đổi cỡ tự do: kéo góc hoặc chụm hai ngón\n- Bấm nút Nguồn để thoát, không khóa máy\n- Mở được bằng app Phím tắt (jinsb 2.5 trở lên)\n\nEN\n- Drag to select the area, no frame at the start\n- Scrolling capture: the page scrolls by itself and becomes one image\n- PiP resizes freely: drag the corner or pinch\n- Press Side to leave without locking\n- Opens from the Shortcuts app (jinsb 2.5+)",
    "section": "System",
-   "file": "packages/vn.thinh.0xshot-0.1-2830dc0e.json",
-   "sha256": "2830dc0e8ce2d4a99ed64758e4982d94d97361382b5a91b1a1582f57d8ad5504",
+   "file": "packages/vn.thinh.0xshot-0.2-3befd340.json",
+   "sha256": "3befd340cd580be1c6d05656c28fc18524434df38393a3077c45d8f70e4c30d0",
    "icon": "icons/vn.thinh.0xshot.png"
   }
  ],

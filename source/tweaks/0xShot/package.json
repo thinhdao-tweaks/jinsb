@@ -1,10 +1,10 @@
 {
   "id": "vn.thinh.0xshot",
   "name": "0xShot",
-  "version": "0.1",
+  "version": "0.2",
   "author": "Thinh Dao",
   "section": "System",
-  "description": "Chụp một vùng màn hình. Bản thử.\n\n- Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo khung chọn vùng\n- PiP: ghim ảnh nổi trên app khác\n- Copy, Lưu ảnh, Chia sẻ\n- Bấm Nguồn + Tăng âm lượng lần nữa: chụp cả màn hình như thường\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Crop a screenshot before you take it. Press Side + Volume Up, drag the frame, then float it in PiP, copy, save or share. Press again for a normal screenshot. Test version.",
+  "description": "Chụp một vùng màn hình, chụp dài cả trang. Bản thử.\n\n- Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo tay tới đâu chọn tới đó\n- Chụp dài: trang tự cuộn rồi ghép thành một ảnh\n- PiP: ghim ảnh nổi trên app khác, kéo góc để đổi cỡ\n- Copy, Lưu ảnh, Chia sẻ\n- Bấm Nguồn để thoát, không khóa máy\n- Bấm Nguồn + Tăng âm lượng lần nữa: chụp cả màn hình như thường\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Crop a screenshot before you take it, or capture a whole scrolling page. Press Side + Volume Up and drag over the area, then float it in PiP, copy, save or share. Press Side to leave. Press Side + Volume Up again for a normal screenshot. Test version.",
   "prefs": [
     {
       "key": "tieng",
@@ -18,10 +18,13 @@
       "default": "Theo máy / Auto"
     },
     {
-      "key": "nho",
-      "title": "Nhớ vùng đã chọn lần trước\nRemember the last area",
-      "kind": "switch",
-      "default": true
+      "key": "manMax",
+      "title": "Chụp dài tối đa (số màn hình)\nScrolling capture limit (screens)",
+      "kind": "slider",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 10
     },
     {
       "key": "rung",
@@ -30,15 +33,47 @@
       "default": true
     },
     {
-      "kind": "note",
-      "title": "Cách dùng: kéo góc hoặc cạnh để đổi cỡ, kéo bên trong để dời khung, kéo bên ngoài để vẽ khung mới.\nDrag a corner or an edge to resize, inside to move, outside to draw a new frame."
+      "key": "goi",
+      "title": "Mở 0xShot (dùng trong Phím tắt)\nOpen 0xShot (for Shortcuts)",
+      "kind": "switch",
+      "default": false
     },
     {
       "kind": "note",
-      "title": "Nếu Triggr Lite đang gán việc cho Nguồn + Tăng âm lượng, bỏ gán ở đó trước.\nIf Triggr Lite uses Side + Volume Up, clear it there first."
+      "title": "Gạt công tắc trên là mở 0xShot. Từ jinsb 2.5, app Phím tắt có hành động Change Tweak Setting: chọn công tắc này, chọn Toggle, rồi gắn vào nút Tác vụ hoặc chạm mặt lưng. jinsb phải còn chạy nền.\nFlipping the switch opens 0xShot. With jinsb 2.5+, use Change Tweak Setting in Shortcuts (Toggle) for the Action button or Back Tap. jinsb has to be running."
+    },
+    {
+      "kind": "note",
+      "title": "Kéo để chọn vùng. Chọn rồi: kéo góc hoặc cạnh để đổi cỡ, kéo bên trong để dời, kéo bên ngoài để chọn lại.\nDrag to select. Then drag a corner or an edge to resize, inside to move, outside to start over."
+    },
+    {
+      "kind": "note",
+      "title": "Chụp dài bắt đầu từ chỗ đang xem và cuộn xuống. Đang ở cuối trang, như khung chat, thì cuộn lên.\nScrolling capture starts where you are and goes down, or up if the page is at its end."
+    },
+    {
+      "kind": "note",
+      "title": "Nếu Triggr Lite đang gán việc cho Nguồn hoặc Nguồn + Tăng âm lượng, bỏ gán ở đó trước.\nIf Triggr Lite uses Side or Side + Volume Up, clear it there first."
     }
   ],
   "changes": [
+    {
+      "v": "0.2",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Kéo tay tới đâu chọn vùng tới đó, mở ra không còn khung sẵn",
+        "Chụp dài: trang tự cuộn, ghép thành một ảnh",
+        "PiP đổi cỡ tự do: kéo góc hoặc chụm hai ngón",
+        "Bấm nút Nguồn để thoát, không khóa máy",
+        "Mở được bằng app Phím tắt (jinsb 2.5 trở lên)"
+      ],
+      "en": [
+        "Drag to select the area, no frame at the start",
+        "Scrolling capture: the page scrolls by itself and becomes one image",
+        "PiP resizes freely: drag the corner or pinch",
+        "Press Side to leave without locking",
+        "Opens from the Shortcuts app (jinsb 2.5+)"
+      ]
+    },
     {
       "v": "0.1",
       "ngay": "2/1/2027",

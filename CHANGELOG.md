@@ -124,6 +124,19 @@
 
 ## 0xShot
 
+**0.2** (2/1/2027)
+
+- Kéo tay tới đâu chọn vùng tới đó, mở ra không còn khung sẵn
+- Chụp dài: trang tự cuộn, ghép thành một ảnh
+- PiP đổi cỡ tự do: kéo góc hoặc chụm hai ngón
+- Bấm nút Nguồn để thoát, không khóa máy
+- Mở được bằng app Phím tắt (jinsb 2.5 trở lên)
+- EN: Drag to select the area, no frame at the start
+- EN: Scrolling capture: the page scrolls by itself and becomes one image
+- EN: PiP resizes freely: drag the corner or pinch
+- EN: Press Side to leave without locking
+- EN: Opens from the Shortcuts app (jinsb 2.5+)
+
 **0.1** (2/1/2027)
 
 - Bản đầu: khung cắt, PiP, Copy, Lưu ảnh, Chia sẻ
