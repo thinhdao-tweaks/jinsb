@@ -41,6 +41,11 @@
 
 ## 0xKeys
 
+**0.6** (1/1/2027)
+
+- Thêm nút Dịch: bôi đen chữ rồi bấm, không bôi thì dịch cả ô. Mặc định dùng bảng dịch của iOS, có thể chọn Google Dịch
+- EN: New Translate button for the selected text or the whole field. Uses the iOS translation sheet, or Google if you choose it
+
 **0.5** (1/1/2027)
 
 - Bấm hoặc giữ phím ở hàng trên: thanh tự nhường chỗ, không che chữ phóng to và bảng chọn dấu nữa
@@ -54,10 +59,8 @@
 
 - Kéo trung tâm điều khiển hoặc thông báo xuống: thanh ẩn ngay, đóng lại thì hiện lại
 - Vuốt về màn hình chính: thanh mất ngay, không còn nán lại khoảng 1 giây
-- Đỡ tốn pin hơn: nghe tín hiệu bàn phím thay vì canh liên tục
 - EN: The bar hides at once under Control Center and Notification Center, and comes back after
 - EN: Going home: the bar no longer stays for about a second
-- EN: Lighter on battery: listens for the keyboard instead of checking all the time
 
 **0.3** (1/1/2027)
 

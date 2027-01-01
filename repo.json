@@ -27,12 +27,12 @@
   {
    "id": "vn.thinh.0xkeys",
    "name": "0xKeys",
-   "version": "0.5",
+   "version": "0.6",
    "author": "Thinh Dao",
-   "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all. Test version, portrait only.\n\nMới ở bản 0.5 (1/1/2027)\n- Bấm hoặc giữ phím ở hàng trên: thanh tự nhường chỗ, không che chữ phóng to và bảng chọn dấu nữa\n- Màu nền tối khớp với bàn phím\n- Nút Dán chỉ còn dán, bỏ thao tác nhấn giữ mở 0xClip\n\nEN\n- The bar makes room for the key popups and the accent menu of the top rows\n- Dark background matches the keyboard\n- Paste only pastes now: holding it no longer opens 0xClip",
+   "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả, dịch\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all, translate. Test version, portrait only.\n\nMới ở bản 0.6 (1/1/2027)\n- Thêm nút Dịch: bôi đen chữ rồi bấm, không bôi thì dịch cả ô. Mặc định dùng bảng dịch của iOS, có thể chọn Google Dịch\n\nEN\n- New Translate button for the selected text or the whole field. Uses the iOS translation sheet, or Google if you choose it",
    "section": "System",
-   "file": "packages/vn.thinh.0xkeys-0.5-4ca1e1fb.json",
-   "sha256": "4ca1e1fb32d1e367ea2fe68b4fe7651ee3b6d35caf37c247c2f5e59b82bfab07"
+   "file": "packages/vn.thinh.0xkeys-0.6-df09e9e7.json",
+   "sha256": "df09e9e7deed2ee0d0cc9510039a445d36c301d737a9599477c9a3d49cdd347f"
   },
   {
    "id": "vn.thinh.ngayamduong",

@@ -1,10 +1,10 @@
 {
   "id": "vn.thinh.0xkeys",
   "name": "0xKeys",
-  "version": "0.5",
+  "version": "0.6",
   "author": "Thinh Dao",
   "section": "System",
-  "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all. Test version, portrait only.",
+  "description": "Thanh nút trên bàn phím. Bản thử.\n\n- Sao chép, dán, trở lại, làm lại, ẩn bàn phím, chọn tất cả, dịch\n- Nằm đè lên hàng gợi ý từ\n- Giữ nút Sao chép: chọn tất cả rồi chép\n- Vuốt thanh xuống: tạm ẩn, hiện lại hàng gợi ý\n\nChỉ chạy khi màn hình dựng đứng. Yêu cầu: jinsb 2.4.0+\n\nEN: A row of buttons over the keyboard suggestions: copy, paste, undo, redo, hide keyboard, select all, translate. Test version, portrait only.",
   "prefs": [
     {
       "key": "viTri",
@@ -53,6 +53,33 @@
       "default": true
     },
     {
+      "key": "nguonDich",
+      "title": "Dịch bằng\nTranslate with",
+      "kind": "choice",
+      "options": [
+        "Bảng dịch của iOS / iOS",
+        "Google Dịch / Google"
+      ],
+      "default": "Bảng dịch của iOS / iOS"
+    },
+    {
+      "key": "dichSang",
+      "title": "Google: tiếng Việt dịch sang\nGoogle: translate Vietnamese to",
+      "kind": "choice",
+      "options": [
+        "Tiếng Anh / English",
+        "Tiếng Trung / Chinese",
+        "Tiếng Hàn / Korean",
+        "Tiếng Nhật / Japanese",
+        "Tiếng Thái / Thai"
+      ],
+      "default": "Tiếng Anh / English"
+    },
+    {
+      "kind": "note",
+      "title": "Nút Dịch: bôi đen một đoạn rồi bấm, không bôi thì dịch cả ô. Chọn Google thì đoạn chữ được gửi tới Google để dịch. Tiếng khác được dịch về tiếng Việt.\nTranslate works on the selected text, or on the whole field. With Google, that text is sent to Google."
+    },
+    {
       "kind": "note",
       "title": "Hàng gợi ý có lúc hiện mã OTP hoặc mật khẩu để điền nhanh. Khi cần, vuốt thanh xuống để thấy lại hàng đó.\nThe row under the bar also shows codes and passwords to fill in. Swipe the bar down to see it."
     },
@@ -62,6 +89,16 @@
     }
   ],
   "changes": [
+    {
+      "v": "0.6",
+      "ngay": "1/1/2027",
+      "moi": [
+        "Thêm nút Dịch: bôi đen chữ rồi bấm, không bôi thì dịch cả ô. Mặc định dùng bảng dịch của iOS, có thể chọn Google Dịch"
+      ],
+      "en": [
+        "New Translate button for the selected text or the whole field. Uses the iOS translation sheet, or Google if you choose it"
+      ]
+    },
     {
       "v": "0.5",
       "ngay": "1/1/2027",
@@ -81,13 +118,11 @@
       "ngay": "1/1/2027",
       "moi": [
         "Kéo trung tâm điều khiển hoặc thông báo xuống: thanh ẩn ngay, đóng lại thì hiện lại",
-        "Vuốt về màn hình chính: thanh mất ngay, không còn nán lại khoảng 1 giây",
-        "Đỡ tốn pin hơn: nghe tín hiệu bàn phím thay vì canh liên tục"
+        "Vuốt về màn hình chính: thanh mất ngay, không còn nán lại khoảng 1 giây"
       ],
       "en": [
         "The bar hides at once under Control Center and Notification Center, and comes back after",
-        "Going home: the bar no longer stays for about a second",
-        "Lighter on battery: listens for the keyboard instead of checking all the time"
+        "Going home: the bar no longer stays for about a second"
       ]
     },
     {
