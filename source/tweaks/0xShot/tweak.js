@@ -1,19 +1,19 @@
-// 0xShot 0.2 - chụp một vùng màn hình hoặc chụp dài cả trang, rồi PiP, Copy, Lưu ảnh, Chia sẻ. GPLv3.
+// 0xShot 0.3 - chụp một vùng màn hình hoặc chụp dài cả trang, rồi PiP, Copy, Lưu ảnh, Chia sẻ. GPLv3.
 // Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo tay tới đâu chọn tới đó. Bấm lần nữa thì iOS chụp như thường, bấm Nguồn thì thoát.
 // Chỗ bắt các nút học theo Triggr Lite của Jond_ie (https://github.com/project-dy/jinsb-repo). Cách giả ngón tay và lấy ảnh riêng của app
 // trong phần chụp dài học theo Scroll automático của bernardojsm89 (https://github.com/bernardojsm89/jinsb-tweaks), cả hai đều GPLv3.
 // Ý tưởng khung cắt từ Snapper của Jontelang. Mã viết mới.
 if (typeof newClass !== "function" || typeof onPost !== "function" || typeof callback !== "function" || typeof __jinsb === "undefined") throw new Error("0xShot cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
-const thu = (viec, fn, hong = null) => { try { return fn(); } catch (e) { log("0xShot: " + viec + ": " + e); return hong; } };
+let loiCuoi = ""; const ghi = chu => { loiCuoi = chu; log("0xShot: " + chu); }, thu = (viec, fn, hong = null) => { try { return fn(); } catch (e) { ghi(viec + ": " + e); return hong; } };       // loiCuoi: lý do gần nhất, hiện kèm dòng báo lỗi để khỏi phải lục log
 const T = __jinsb.tools, C = T.C, Tro = callback(() => { }).constructor, tho = v => T.keep(T.unwrap(v));       // Tro: một địa chỉ C; tho: địa chỉ của một đối tượng, sống khi còn giữ kết quả
 const may = () => cls("UIApplication").sharedApplication(), coHam = (o, s) => !!o && !!o.call("respondsToSelector:", s);
 
 // ---------------- ngôn ngữ ----------------
 const CHU = {
   vi: { pip: "PiP", copy: "Copy", luu: "Lưu ảnh", chia: "Chia sẻ", ca: "Cả màn hình", dong: "Đóng", to: "Đổi cỡ", daCopy: "Đã copy", dangLuu: "Đang lưu", daLuu: "Đã lưu vào Ảnh", khongLuu: "Chưa lưu được. Bấm Chia sẻ rồi chọn Lưu hình ảnh", khongChup: "0xShot chưa chụp được màn hình này", loi: "Có lỗi, gửi log giúp mình",
-    dai: "Chụp dài", dung: "Dừng", chuanBi: "Đang chuẩn bị", cuon: n => "Đang cuộn, đã ghép " + n + " màn hình", ghep: "Đang ghép ảnh", daiApp: "Mở một app rồi chụp dài", daiDung: "Chụp dài cần để máy đứng", daiKhong: "Máy này chưa cho tweak tự cuộn", khongCuon: "Trang này không cuộn được", daiLech: "Dừng ở chỗ không ghép khớp" },
+    dai: "Chụp dài", dung: "Dừng", chuanBi: "Đang chuẩn bị", cuon: n => "Đang cuộn, đã ghép " + n + " màn hình", ghep: "Đang ghép ảnh", daiApp: "Chưa thấy app nào đang mở. Bấm Chụp dài lần nữa để vẫn chụp", daiDung: "Chụp dài cần để máy đứng", daiKhong: "Máy này chưa cho tweak tự cuộn", khongCuon: "Trang này không cuộn được", daiLech: "Dừng ở chỗ không ghép khớp" },
   en: { pip: "PiP", copy: "Copy", luu: "Save", chia: "Share", ca: "Full screen", dong: "Close", to: "Resize", daCopy: "Copied", dangLuu: "Saving", daLuu: "Saved to Photos", khongLuu: "Not saved. Tap Share, then Save Image", khongChup: "0xShot could not capture this screen", loi: "Something went wrong, please send the log",
-    dai: "Scrolling", dung: "Stop", chuanBi: "Getting ready", cuon: n => "Scrolling, " + n + (n === 1 ? " screen" : " screens") + " so far", ghep: "Joining the image", daiApp: "Open an app first", daiDung: "Scrolling capture works in portrait", daiKhong: "This device does not allow scrolling from a tweak", khongCuon: "This page does not scroll", daiLech: "Stopped where the page did not match" },
+    dai: "Scrolling", dung: "Stop", chuanBi: "Getting ready", cuon: n => "Scrolling, " + n + (n === 1 ? " screen" : " screens") + " so far", ghep: "Joining the image", daiApp: "No open app found. Tap Scrolling again to capture anyway", daiDung: "Scrolling capture works in portrait", daiKhong: "This device does not allow scrolling from a tweak", khongCuon: "This page does not scroll", daiLech: "Stopped where the page did not match" },
 };
 let N = CHU.vi;
 function chonTieng() { const k = String(pref("tieng") || ""); N = CHU[/^Tiếng Việt/.test(k) ? "vi" : /^English/.test(k) ? "en" : thu("ngôn ngữ", () => /^vi\b/i.test(String(cls("NSLocale").preferredLanguages()[0])) ? "vi" : "en", "vi")]; }
@@ -195,9 +195,21 @@ function chupThuong() { dong(true); tuChup = Date.now() + 1500; after(0.12, () =
 // đã đi đúng bao nhiêu điểm ảnh, rồi chỉ lấy phần mới lộ ra. Không có mã nào chạy trong app, không có gì gửi đi.
 // Phần lấy ra luôn nằm ngay trên thanh đáy (kéo xuống) hoặc ngay dưới thanh đầu (kéo lên), nên hai thanh đó không bị lặp lại trong ảnh.
 const XUONG = 1, DI = 2, LEN = 6, COT = 5, LE = 150, CAO_NHAT = 16000;       // COT: số cột của dấu vết; LE: phần đầu và cuối màn hình coi như đứng yên, theo điểm; CAO_NHAT: ảnh ghép cao hơn mức này (điểm ảnh) thì thu nhỏ
-let dai = null, mayTay = null, cachTay = null, tayXuong = null, dk = null, dkChu = null, dkNut = null, dkThanh = null, dkTien = null, xt = null, xtV = null;
+let dai = null, epDai = 0, mayTay = null, cachTay = null, tayXuong = null, dk = null, dkChu = null, dkNut = null, dkThanh = null, dkTien = null, xt = null, xtV = null;
 const diaChi = v => v instanceof Tro ? v.p : BigInt(v || 0), con = d => dai === d && !d.huy, goi1 = (o, s, ...a) => coHam(o, s) ? o.call(s, ...a) : null;
-const appTruoc = () => thu("app đang mở", () => { const a = may().call("_accessibilityFrontMostApplication"), t = a ? a.bundleIdentifier() : null; return t ? String(t) : null; });
+// App đang mở: nghe iOS báo mỗi lần đổi app. Lúc tweak vừa chạy chưa có lần báo nào thì hỏi thử vài chỗ.
+let manTruoc;                                                 // undefined: chưa biết, null: màn hình chính hay màn hình khóa
+const tenCua = a => { const t = coHam(a, "bundleIdentifier") ? a.bundleIdentifier() : null; return t && String(t) !== "com.apple.springboard" ? String(t) : null; };
+const thanhList = v => { const a = v && coHam(v, "allObjects") ? v.allObjects() : v; if (!a) return []; if (Array.isArray(a)) return a; const n = coHam(a, "count") ? Number(a.count()) : 0; return Array.from({ length: n }, (_, i) => a.objectAtIndex_(i)); };
+function canhDangMo() {                                       // cảnh của các app đang ở phía trước
+  const q = goi1(may(), "sceneManager"); for (const t of ["externalForegroundApplicationSceneHandles", "externalApplicationSceneHandles"]) { const l = thanhList(goi1(q, t)).filter(h => { const c = goi1(h, "sceneIfExists"), d = c ? goi1(c, "settings") : null; return !!c && !!goi1(c, "isValid") && (!coHam(d, "isForeground") || !!d.isForeground()); }); if (l.length) return l; } return [];
+}
+function appTruoc() {
+  if (manTruoc) return manTruoc;
+  for (const [cach, hoi] of [["sb_frontmostApplication", () => tenCua(goi1(may(), "sb_frontmostApplication"))], ["_accessibilityFrontMostApplication", () => tenCua(goi1(may(), "_accessibilityFrontMostApplication"))], ["cảnh phía trước", () => { for (const h of canhDangMo()) { const t = tenCua(goi1(h, "application")); if (t) return t; } return null; }]]) { const t = thu("hỏi " + cach, hoi); if (t) return t; }
+  return null;
+}
+hook("SpringBoard", "frontDisplayDidChange:", (self, orig, man_) => { orig(); thu("đổi app", () => { const t = tenCua(man_); manTruoc = t; if (dai && t !== dai.ten && (t || dai.ten)) huyDai("đổi app"); }); });
 
 // ---- ngón tay ----
 const CACH_TAY = [["phan", true], ["phan", false], ["diem", true], ["diem", false], ["anh", true], ["anh", false]];
@@ -209,11 +221,11 @@ const nhacTay = () => { if (tayXuong) thu("nhấc tay", () => ngon(tayXuong[0], 
 function thuTay(xong) {                                       // iOS nhận toạ độ kiểu nào thì dò ngay trên lớp phủ của 0xShot, app không hay biết
   if (!mayTay) {
     if (!cls("AXBackBoardServer") || !cls("AXEventRepresentation")) goi1(cls("NSBundle").bundleWithPath_("/System/Library/PrivateFrameworks/AccessibilityUtilities.framework"), "load");
-    const m = goi1(cls("AXBackBoardServer"), "server"); if (!coHam(m, "postEvent:systemEvent:") || !coHam(cls("AXEventRepresentation"), "touchRepresentationWithHandType:location:")) { log("0xShot: chụp dài: máy không có AXBackBoardServer"); xong(null); return; } mayTay = m;
+    const m = goi1(cls("AXBackBoardServer"), "server"); if (!coHam(m, "postEvent:systemEvent:") || !coHam(cls("AXEventRepresentation"), "touchRepresentationWithHandType:location:")) { ghi("chụp dài: máy không có AXBackBoardServer"); xong(null); return; } mayTay = m;
   }
   if (cachTay) { xong(cachTay); return; } const x = Math.round(man[0] / 2), y = Math.round(man[1] * 0.45); let trung = null; batCham = p => { trung = p; };
   const buoc = i => {
-    if (!dangMo) { nhacTay(); return; } if (i >= CACH_TAY.length) { batCham = null; log("0xShot: chụp dài: iOS không nhận chạm giả"); xong(null); return; } trung = null;
+    if (!dangMo) { nhacTay(); return; } if (i >= CACH_TAY.length) { batCham = null; ghi("chụp dài: iOS không nhận chạm giả"); xong(null); return; } trung = null;
     if (!thu("chạm thử", () => { ngon(CACH_TAY[i], XUONG, x, y); return true; }, false)) { buoc(i + 1); return; }
     after(0.12, () => { nhacTay(); const t = trung; after(0.06, () => { if (t && Math.abs(t[0] - x) < 20 && Math.abs(t[1] - y) < 20) { cachTay = CACH_TAY[i]; batCham = null; log("0xShot: chụp dài: chạm giả kiểu " + cachTay.join(" ")); xong(cachTay); } else buoc(i + 1); }); });
   };
@@ -231,8 +243,8 @@ function cuon(d, dai_, xong) {                                // kéo một quã
 // ---- ảnh của riêng app ----
 function canhApp(ten) {
   const m = goi1(cls("FBSceneManager"), "sharedInstance"), s = goi1(m, "sceneWithIdentifier:", "sceneID:" + ten + "-default"); if (s && s.isValid()) return s;
-  const t = goi1(goi1(may(), "sceneManager"), "externalApplicationSceneHandlesForBundleIdentifiers:", [ten]), a = t ? t.allObjects() : null, n = Array.isArray(a) ? a.length : a ? Number(a.count()) : 0;
-  for (let i = 0; i < n; i++) { const k = goi1(Array.isArray(a) ? a[i] : a.objectAtIndex_(i), "sceneIfExists"); if (k && k.isValid()) return k; } return null;
+  const la = l => l.map(h => goi1(h, "sceneIfExists")).find(k => k && k.isValid()) || null;
+  return la(canhDangMo().filter(h => tenCua(goi1(h, "application")) === ten)) || la(thanhList(goi1(goi1(may(), "sceneManager"), "externalApplicationSceneHandlesForBundleIdentifiers:", [ten])));
 }
 function chupApp(ten) {
   const s = canhApp(ten); if (!s) throw new Error("không có cảnh của " + ten); let c = goi1(s, "prui_snapshotContextConfiguredWithOptions:", 0) || goi1(s, "snapshotContext"); if (!c && cls("FBSceneSnapshotContext")) c = cls("FBSceneSnapshotContext").alloc().initWithScene_(s); if (!c) throw new Error("không có ngữ cảnh chụp");
@@ -273,13 +285,13 @@ function soKhop(truoc, nay, d, doan) {                        // trang đã đi 
   };
   let hay = 0, it = 9; const xet = s => { if (s < -70 || s > nhat) return; const xa = 1 + Math.abs(s - doan) / 4000, g = gia(s, it / xa) * xa; if (g < it) { it = g; hay = s; } };
   xet(0); for (let i = 0; i <= nhat + 70; i++) { xet(Math.round(doan) + i); xet(Math.round(doan) - i - 1); }
-  if (it > 0.95) { log("0xShot: chụp dài: không khớp, tốt nhất " + hay + " giá " + it.toFixed(2)); return null; }
+  if (it > 0.95) { ghi("chụp dài: không khớp, tốt nhất " + hay + " giá " + it.toFixed(2)); return null; }
   const a = P.cao(), b = Q.cao(), goc = Math.round(hay * tl), y0 = Math.round(Math.max(tren, tren - hay) * tl) + 6, y1 = Math.round(Math.min(day, day - hay) * tl) - 8, nhay = Math.max(1, Math.floor((y1 - y0) / 190)), soi = []; let nho = 1e9, ra = goc;       // rồi soi lại đúng từng điểm ảnh
   for (let y = y0; y < y1; y += nhay) { let t = 0; for (let x = 0; x < COT; x++) t += Math.abs(b(x, y) - b(x, y + 5)) + Math.abs(b(x, y) - b(x, y - 5)); soi.push([y, t]); }
   const lech = (y, s) => { let t = 0; for (let x = 0; x < COT; x++) t += Math.abs(a(x, y + s) - b(x, y)); return t; };
   for (let s = goc - 4; s <= goc + 4; s++) { let t = 0; for (const [y, n] of soi) { t += Math.min(lech(y, s), n + 2 * COT); if (t >= nho) break; } if (t < nho) { nho = t; ra = s; } }
   let co = 0, dung = 0; for (const [y, n] of soi) if (n > 2 * COT) { co++; if (lech(y, ra) < Math.max(n * 0.35, COT)) dung++; }       // chỉ tin khi quá nửa số hàng có nét trùng nhau thật; vùng gần như trơn thì phải trùng hết và đúng quãng ngón tay đã kéo
-  if (co < 6 ? dung < Math.max(1, co) || Math.abs(ra / tl - doan) > 15 : dung < co * 0.55) { log("0xShot: chụp dài: không khớp, chỗ " + ra + " chỉ trùng " + dung + "/" + co); return null; } return ra;
+  if (co < 6 ? dung < Math.max(1, co) || Math.abs(ra / tl - doan) > 15 : dung < co * 0.55) { ghi("chụp dài: không khớp, chỗ " + ra + " chỉ trùng " + dung + "/" + co); return null; } return ra;
 }
 function doThanh(truoc, nay, d, s) {                          // thanh đầu và thanh đáy cao bao nhiêu: hàng sâu nhất còn đứng yên rõ ràng, tức là giống chính nó mà khác hàng lẽ ra trượt tới
   const [P, Q] = vaiTro(truoc, nay, d), A = P.thap, B = Q.thap, H = man[1], k = Math.round(s / (nay.h / H)), CUA = 14, toi = Math.floor(H * 0.45);
@@ -295,16 +307,17 @@ function catDoan(k, y, cao) {                                 // một dải c�
 
 // ---- từng bước ----
 function batDai() {
-  if (!dangMo || dangLam || sanCo) return; rung(); if (ngang()) { bao(N.daiDung); return; } const ten = appTruoc(); if (!ten) { bao(N.daiApp); return; } dangLam = true;
-  thuTay(w => { dangLam = false; if (!dangMo) return; if (!w) { bao(N.daiKhong); return; } const c = canhNay(); dong(true); if (!c || !thu("chụp dài", () => { moDai(c, ten); return true; }, false)) { if (dai) huyDai("lỗi"); bao(N.loi); } });
+  if (!dangMo || dangLam || sanCo) return; rung(); loiCuoi = ""; if (ngang()) { bao(N.daiDung); return; } const ten = appTruoc(); log("0xShot: chụp dài: app " + (ten || "không rõ") + (manTruoc === undefined ? ", chưa nghe iOS báo lần nào" : ""));
+  if (!ten && manTruoc === null && Date.now() > epDai) { epDai = Date.now() + 15000; bao(N.daiApp); return; } epDai = 0; dangLam = true;       // không rõ app nào thì vẫn làm, chỉ là chụp cả màn hình thay vì chụp riêng app
+  thuTay(w => { dangLam = false; if (!dangMo) return; if (!w) { baoLoi(N.daiKhong); return; } const c = canhNay(); dong(true); if (!c || !thu("chụp dài", () => { moDai(c, ten); return true; }, false)) { if (dai) huyDai("lỗi"); baoLoi(N.loi); } });
 }
 function moDai(c, ten) {
-  const d = dai = { ten, chieu: 1, x: 0.62, tren: LE, duoi: LE, phan: [], tong: 0, truoc: null, buoc: 0, khong: 0, cach: 0, dung: false, huy: false, chupMan: false, thuc: null }; dungDk(c); noiDk(N.chuanBi, 0.03);
+  const d = dai = { ten, chieu: 1, x: 0.62, tren: LE, duoi: LE, phan: [], tong: 0, truoc: null, buoc: 0, khong: 0, cach: ten ? 0 : 2, dung: false, huy: false, chupMan: false, thuc: null }; dungDk(c); noiDk(N.chuanBi, 0.03);
   d.thuc = thu("giữ màn hình sáng", () => goi1(goi1(may(), "idleTimerGlobalCoordinator"), "acquireIdleTimerDisableAssertionForReason:", "0xShot")); dk.setHidden_(false); const luc = Date.now(); d.luc = luc;
   after(0.35, () => { if (con(d)) layHinh(d, k => { if (!con(d)) { if (k) k.tha(); return; } if (!k) { ketDai(d, "không chụp được"); return; } d.truoc = k; d.toiDa = kep(Number(pref("manMax")) || 10, 2, 12) * k.h; buocDai(d); }); });
 }
 function buocDai(d) {
-  if (!con(d)) return; if (d.dung || d.tong >= d.toiDa) { ketDai(d); return; } if (khoa() || appTruoc() !== d.ten) { huyDai("đổi app"); return; }
+  if (!con(d)) return; if (d.dung || d.tong >= d.toiDa) { ketDai(d); return; } if (khoa()) { huyDai("khóa máy"); return; }
   const L = Math.round(d.buoc ? Math.min(man[1] * 0.46, (man[1] - d.tren - d.duoi) * 0.72) : man[1] * 0.28); cuon(d, L, () => { if (d.dung) { ketDai(d); return; } after(0.3, () => { if (con(d)) layHinh(d, k => xetDai(d, k, L - 10, false)); }); });
 }
 function xetDai(d, k, doan, lai) {
@@ -324,11 +337,11 @@ function xetDai(d, k, doan, lai) {
 }
 function themDoan(d, p) { if (!p) return; if (d.chieu > 0) d.phan.push(p); else d.phan.unshift(p); d.tong += p.cao; }
 function ketDai(d, vi) {
-  if (!con(d)) return; if (vi && appTruoc() !== d.ten) { huyDai("đổi app"); return; } nhacTay(); if (vi) log("0xShot: chụp dài: dừng vì " + vi); const k = d.truoc;
-  if (!d.phan.length) { donDai(d); bao(vi ? N.loi : d.dung ? N.dung : N.khongCuon); return; }
+  if (!con(d)) return; if (vi && khoa()) { huyDai("khóa máy"); return; } nhacTay(); if (vi) log("0xShot: chụp dài: dừng vì " + vi); const k = d.truoc;
+  if (!d.phan.length) { donDai(d); if (vi) baoLoi(N.loi); else bao(d.dung ? N.dung : N.khongCuon); return; }
   noiDk(N.ghep, 1); after(0.06, () => {
     if (!con(d)) return; const w = k.w, tl = k.h / man[1], c = canhNay(), kq = thu("ghép", () => { themDoan(d, d.chieu > 0 ? catDoan(k, d.moc, k.h - d.moc) : catDoan(k, 0, d.moc)); return ghep(d.phan, w, d.tong, tl); });
-    log("0xShot: chụp dài: " + d.buoc + " bước, " + (kq ? kq.px.join("x") + ", " + Math.round(kq.n / 1024) + " KB" : "hỏng") + ", " + Math.round((Date.now() - d.luc) / 1000) + " giây"); const lech = d.lech; donDai(d); if (!kq || !c) { bao(N.loi); return; } docMan(c); if (bay(c, kq) && lech) bao(N.daiLech);
+    log("0xShot: chụp dài: " + d.buoc + " bước, " + (kq ? kq.px.join("x") + ", " + Math.round(kq.n / 1024) + " KB" : "hỏng") + ", " + Math.round((Date.now() - d.luc) / 1000) + " giây"); const lech = d.lech; donDai(d); if (!kq || !c) { baoLoi(N.loi); return; } docMan(c); if (bay(c, kq) && lech) bao(N.daiLech);
   });
 }
 function ghep(phan, w, tong, tl) {                            // mép mỗi đoạn rơi đúng vào điểm ảnh nên không có đường chỉ
@@ -357,8 +370,8 @@ function xepXt(d) {
 
 // ---------------- bốn việc ----------------
 function lam(viec, fn) {                                      // cắt vùng đang chọn rồi giao cho fn
-  if (!dangMo || dangLam || keoTu || !vung && !sanCo) return; dangLam = true; rung();
-  const k = sanCo || thu("cắt", () => cat(vung)); if (!k || thu(viec, () => { fn(k); return true; }, false) !== true) { dangLam = false; if (k && viec === "lưu") bao(N.khongLuu); else bao(N.loi); }
+  if (!dangMo || dangLam || keoTu || !vung && !sanCo) return; dangLam = true; loiCuoi = ""; rung();
+  const k = sanCo || thu("cắt", () => cat(vung)); if (!k || thu(viec, () => { fn(k); return true; }, false) !== true) { dangLam = false; if (k && viec === "lưu") baoLoi(N.khongLuu); else baoLoi(N.loi); }
 }
 const KHO = ["/var/mobile/Library/0xShot", "/var/mobile/Library/SpringBoard/0xShot", "/var/mobile/Library/Caches/0xShot"]; let kho = null;
 function tepTam(k) {                                          // ảnh ghép lớn: ghi ra một tệp, lần sau đè lên
@@ -436,13 +449,13 @@ function moNoi(k) {
 function dongNoi() { if (!noiK) return; noiK = null; noiKeo = noiChum = null; if (dungNoi) dungNoi(); dungNoi = null; noi.setHidden_(true); noiAnh.setImage_(null); }
 
 // ---------------- dòng báo nhỏ ----------------
-let tbCua = null, tbV = null, tbChu = null, lanBao = 0;
+let tbCua = null, tbV = null, tbChu = null, lanBao = 0; const baoLoi = chu => bao(chu + (loiCuoi ? "\n(" + loiCuoi.slice(0, 120) + ")" : ""));
 function bao(chu) {
   thu("dòng báo", () => {
-    const c = canhNay(); if (!c) return; if (!tbCua) { tbCua = cls("UIWindow").alloc().initWithWindowScene_(c); tbCua.setWindowLevel_(1103); tbCua.setBackgroundColor_(TRONG); tbCua.setUserInteractionEnabled_(false); tbV = V().initWithFrame_([0, 0, 100, 42]); nenVien(tbV, 21); tbCua.addSubview_(tbV); tbChu = nhan(15, 0.23, true); tbChu.setNumberOfLines_(2); tbV.addSubview_(tbChu); } else if (!c.isEqual_(tbCua.windowScene())) tbCua.setWindowScene_(c);
-    if (!dangMo) docMan(c); tbChu.setText_(chu); const s = tbChu.sizeThatFits_([Math.min(man[0] - 88, 340), 60]), w = Math.ceil(s[0]) + 40, h = Math.max(42, Math.ceil(s[1]) + 22), lan = ++lanBao;
+    const c = canhNay(); if (!c) return; if (!tbCua) { tbCua = cls("UIWindow").alloc().initWithWindowScene_(c); tbCua.setWindowLevel_(1103); tbCua.setBackgroundColor_(TRONG); tbCua.setUserInteractionEnabled_(false); tbV = V().initWithFrame_([0, 0, 100, 42]); nenVien(tbV, 21); tbCua.addSubview_(tbV); tbChu = nhan(15, 0.23, true); tbChu.setNumberOfLines_(5); tbV.addSubview_(tbChu); } else if (!c.isEqual_(tbCua.windowScene())) tbCua.setWindowScene_(c);
+    if (!dangMo) docMan(c); tbChu.setText_(chu); const s = tbChu.sizeThatFits_([Math.min(man[0] - 88, 340), 130]), w = Math.ceil(s[0]) + 40, h = Math.max(42, Math.ceil(s[1]) + 22), lan = ++lanBao;
     tbV.layer().setCornerRadius_(21); tbCua.setFrame_(khung([(man[0] - w) / 2, ngang() ? 16 : 66, w, h])); quay(tbV, w, h); tbChu.setFrame_([20, 0, w - 40, h]); tbCua.setAlpha_(0); tbCua.setHidden_(false); muot(0.15, () => tbCua.setAlpha_(1));
-    after(chu.length > 30 ? 3.2 : 1.4, () => { if (lan !== lanBao) return; muot(0.25, () => tbCua.setAlpha_(0)); after(0.3, () => { if (lan === lanBao) tbCua.setHidden_(true); }); });
+    after(chu.length > 90 ? 7 : chu.length > 30 ? 3.2 : 1.4, () => { if (lan !== lanBao) return; muot(0.25, () => tbCua.setAlpha_(0)); after(0.3, () => { if (lan === lanBao) tbCua.setHidden_(true); }); });
   });
 }
 
@@ -480,4 +493,4 @@ onPost("vn.thinh.0xshot.mo", () => { if (bat) thu("mở", () => { if (dangMo) do
 // Từ jinsb 2.5, app Phím tắt có hành động đổi công tắc của tweak. Công tắc "goi" đổi bên nào cũng là mở 0xShot: gắn được vào nút Tác vụ, chạm mặt lưng.
 onPrefs(() => { chonTieng(); if (dangMo) datHang(); const g = pref("goi"); if (g !== goiCu) { goiCu = g; after(0.4, () => { if (bat && !dangMo && !dai) thu("mở", mo); }); } });
 onSwitch(on => { bat = !!on; if (!on) { if (dai) huyDai("tắt tweak"); dong(true); dongChia(); dongNoi(); } });
-log("0xShot 0.2: đã chạy");
+log("0xShot 0.3: đã chạy");

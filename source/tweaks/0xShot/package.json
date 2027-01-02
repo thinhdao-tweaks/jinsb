@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xshot",
   "name": "0xShot",
-  "version": "0.2",
+  "version": "0.3",
   "author": "Thinh Dao",
   "section": "System",
   "description": "Chụp một vùng màn hình, chụp dài cả trang. Bản thử.\n\n- Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo tay tới đâu chọn tới đó\n- Chụp dài: trang tự cuộn rồi ghép thành một ảnh\n- PiP: ghim ảnh nổi trên app khác, kéo góc để đổi cỡ\n- Copy, Lưu ảnh, Chia sẻ\n- Bấm Nguồn để thoát, không khóa máy\n- Bấm Nguồn + Tăng âm lượng lần nữa: chụp cả màn hình như thường\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Crop a screenshot before you take it, or capture a whole scrolling page. Press Side + Volume Up and drag over the area, then float it in PiP, copy, save or share. Press Side to leave. Press Side + Volume Up again for a normal screenshot. Test version.",
@@ -56,6 +56,18 @@
     }
   ],
   "changes": [
+    {
+      "v": "0.3",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Sửa lỗi bấm Chụp dài mà trang đứng im vì không nhận ra app đang mở",
+        "Khi có lỗi, dòng báo ghi luôn lý do"
+      ],
+      "en": [
+        "Fixed: scrolling capture did nothing because the open app was not recognised",
+        "Error messages now say why"
+      ]
+    },
     {
       "v": "0.2",
       "ngay": "2/1/2027",

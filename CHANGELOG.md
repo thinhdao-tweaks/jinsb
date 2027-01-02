@@ -124,6 +124,13 @@
 
 ## 0xShot
 
+**0.3** (2/1/2027)
+
+- Sửa lỗi bấm Chụp dài mà trang đứng im vì không nhận ra app đang mở
+- Khi có lỗi, dòng báo ghi luôn lý do
+- EN: Fixed: scrolling capture did nothing because the open app was not recognised
+- EN: Error messages now say why
+
 **0.2** (2/1/2027)
 
 - Kéo tay tới đâu chọn vùng tới đó, mở ra không còn khung sẵn
