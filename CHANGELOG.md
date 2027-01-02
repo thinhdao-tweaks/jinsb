@@ -16,6 +16,11 @@
 
 ## 0xClip
 
+**1.2.1** (2/1/2027)
+
+- Mở được từ 0xSwipe
+- EN: Can be opened from 0xSwipe
+
 **1.2** (1/1/2027)
 
 - Thêm tiếng Anh, mặc định theo ngôn ngữ máy
@@ -124,6 +129,11 @@
 
 ## 0xShot
 
+**0.5** (2/1/2027)
+
+- Gọi được từ 0xSwipe: cắt vùng hoặc chụp dài luôn
+- EN: Can be opened from 0xSwipe: crop, or scrolling capture right away
+
 **0.4** (2/1/2027)
 
 - Nút X nằm cạnh Chia sẻ khi đã chọn vùng
@@ -153,3 +163,10 @@
 
 - Bản đầu: khung cắt, PiP, Copy, Lưu ảnh, Chia sẻ
 - EN: First version: crop frame, PiP, copy, save, share
+
+## 0xSwipe
+
+**0.1** (2/1/2027)
+
+- Bản thử đầu tiên
+- EN: First test version

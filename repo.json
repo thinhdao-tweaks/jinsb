@@ -16,12 +16,12 @@
   {
    "id": "vn.thinh.0xclip",
    "name": "0xClip",
-   "version": "1.2",
+   "version": "1.2.1",
    "author": "Thinh Dao",
-   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Nhấn giữ để xem đầy đủ, sửa hoặc mở PiP nổi trên app khác\n- Vuốt từ bàn phím lên để mở, chạm để dán, chạm ra ngoài để đóng\n- Tự trả lời popup “Cho phép dán”\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Clipboard history for text, links and images. Swipe up from the keyboard to open, tap to paste, hold to read, edit or float an item in PiP. English panel, no “Allow Paste” question.\n\nMới ở bản 1.2 (1/1/2027)\n- Thêm tiếng Anh, mặc định theo ngôn ngữ máy\n- Chạm ra ngoài bảng để đóng\n- PiP: nhấn giữ một mục, bấm PiP để nội dung nổi trên app khác. Kéo đi được, có 3 cỡ\n\nEN\n- English panel, follows the system language\n- Tap outside to close\n- PiP: hold an item, then tap PiP to float it over other apps. Draggable, 3 sizes",
+   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Nhấn giữ để xem đầy đủ, sửa hoặc mở PiP nổi trên app khác\n- Vuốt từ bàn phím lên để mở, chạm để dán, chạm ra ngoài để đóng\n- Tự trả lời popup “Cho phép dán”\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Clipboard history for text, links and images. Swipe up from the keyboard to open, tap to paste, hold to read, edit or float an item in PiP. English panel, no “Allow Paste” question.\n\nMới ở bản 1.2.1 (2/1/2027)\n- Mở được từ 0xSwipe\n\nEN\n- Can be opened from 0xSwipe",
    "section": "System",
-   "file": "packages/vn.thinh.0xclip-1.2-a141f076.json",
-   "sha256": "a141f0765d2b1eb037a9ed5f35db62ce96b54a4c0fc12087f2875fe25342d73a",
+   "file": "packages/vn.thinh.0xclip-1.2.1-0b0ebe72.json",
+   "sha256": "0b0ebe72ce2e1904dfbb4980842c7b676485500202661d1297bd87243f2296a6",
    "icon": "icons/vn.thinh.0xclip.png"
   },
   {
@@ -48,13 +48,23 @@
   {
    "id": "vn.thinh.0xshot",
    "name": "0xShot",
-   "version": "0.4",
+   "version": "0.5",
    "author": "Thinh Dao",
-   "description": "Chụp một vùng màn hình, chụp dài cả trang. Bản thử.\n\n- Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo tay tới đâu chọn tới đó\n- Chụp dài: trang tự cuộn rồi ghép thành một ảnh\n- PiP: ghim ảnh nổi trên app khác, kéo góc để đổi cỡ\n- Copy, Lưu ảnh, Chia sẻ\n- Bấm Nguồn để thoát, không khóa máy\n- Bấm Nguồn + Tăng âm lượng lần nữa: chụp cả màn hình như thường\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Crop a screenshot before you take it, or capture a whole scrolling page. Press Side + Volume Up and drag over the area, then float it in PiP, copy, save or share. Press Side to leave. Press Side + Volume Up again for a normal screenshot. Test version.\n\nMới ở bản 0.4 (2/1/2027)\n- Nút X nằm cạnh Chia sẻ khi đã chọn vùng\n\nEN\n- The X sits next to Share once an area is selected",
+   "description": "Chụp một vùng màn hình, chụp dài cả trang. Bản thử.\n\n- Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo tay tới đâu chọn tới đó\n- Chụp dài: trang tự cuộn rồi ghép thành một ảnh\n- PiP: ghim ảnh nổi trên app khác, kéo góc để đổi cỡ\n- Copy, Lưu ảnh, Chia sẻ\n- Bấm Nguồn để thoát, không khóa máy\n- Bấm Nguồn + Tăng âm lượng lần nữa: chụp cả màn hình như thường\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Crop a screenshot before you take it, or capture a whole scrolling page. Press Side + Volume Up and drag over the area, then float it in PiP, copy, save or share. Press Side to leave. Press Side + Volume Up again for a normal screenshot. Test version.\n\nMới ở bản 0.5 (2/1/2027)\n- Gọi được từ 0xSwipe: cắt vùng hoặc chụp dài luôn\n\nEN\n- Can be opened from 0xSwipe: crop, or scrolling capture right away",
    "section": "System",
-   "file": "packages/vn.thinh.0xshot-0.4-e2ada684.json",
-   "sha256": "e2ada684e817ba87d2f2a56d5ac381f570e496630be763c50b8d2fbe923b3fe9",
+   "file": "packages/vn.thinh.0xshot-0.5-1e3f4cfb.json",
+   "sha256": "1e3f4cfb529699350d6b315b0d90af5b8ad9adb8a9d16000bc7da2017f9759b2",
    "icon": "icons/vn.thinh.0xshot.png"
+  },
+  {
+   "id": "vn.thinh.0xswipe",
+   "name": "0xSwipe",
+   "version": "0.1",
+   "author": "Thinh Dao",
+   "description": "Vuốt ở góc thanh trạng thái để làm một việc. Bản thử.\n\n- Hai góc: giờ và pin. Mỗi góc có vuốt phải, vuốt trái, chạm đôi, nhấn giữ\n- Gán được: 0xShot, 0xClip, chụp màn hình, khóa máy, đèn pin, im lặng, khóa xoay, chế độ tối, tiết kiệm pin, Wi-Fi, Bluetooth, app trước đó, đa nhiệm, nhạc, mở app, chạy phím tắt\n- Mặc định: vuốt phải ở giờ là mở 0xShot\n- Không chạy ở màn hình khóa\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Swipe, double tap or hold the corners of the status bar to run an action: 0xShot, 0xClip, screenshot, lock, flashlight, toggles, previous app, App Switcher, music, open an app, run a shortcut. Off on the Lock Screen. Test version.\n\nMới ở bản 0.1 (2/1/2027)\n- Bản thử đầu tiên\n\nEN\n- First test version",
+   "section": "System",
+   "file": "packages/vn.thinh.0xswipe-0.1-1f14bb8e.json",
+   "sha256": "1f14bb8ea8984b508aeb2e5409e4cd3abe1ac6a4927c8c368ce807bdbe98fa2c"
   }
  ],
  "icon": "robot-beta.png"

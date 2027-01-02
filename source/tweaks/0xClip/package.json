@@ -1,7 +1,7 @@
 {
   "id": "vn.thinh.0xclip",
   "name": "0xClip",
-  "version": "1.2",
+  "version": "1.2.1",
   "author": "Thinh Dao",
   "section": "System",
   "description": "Clipboard history cho iOS 27.\n\n- Lưu text, link, ảnh. Lọc theo loại\n- Ghim lên đầu, đánh dấu yêu thích, xóa từng mục hoặc xóa hết\n- Nhấn giữ để xem đầy đủ, sửa hoặc mở PiP nổi trên app khác\n- Vuốt từ bàn phím lên để mở, chạm để dán, chạm ra ngoài để đóng\n- Tự trả lời popup “Cho phép dán”\n- Tiếng Việt và tiếng Anh\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Clipboard history for text, links and images. Swipe up from the keyboard to open, tap to paste, hold to read, edit or float an item in PiP. English panel, no “Allow Paste” question.",
@@ -136,9 +136,50 @@
     }
   ],
   "changes": [
-    {"v": "1.2", "ngay": "1/1/2027", "moi": ["Thêm tiếng Anh, mặc định theo ngôn ngữ máy", "Chạm ra ngoài bảng để đóng", "PiP: nhấn giữ một mục, bấm PiP để nội dung nổi trên app khác. Kéo đi được, có 3 cỡ"], "en": ["English panel, follows the system language", "Tap outside to close", "PiP: hold an item, then tap PiP to float it over other apps. Draggable, 3 sizes"]},
-    {"v": "1.1", "ngay": "1/1/2027", "moi": ["Danh sách dễ đọc hơn: chữ to, hiện 3 dòng, link hiện tên trang trước", "Nhấn giữ một mục để xem đầy đủ, sửa, copy hoặc dán", "Thêm cài đặt cỡ chữ và số dòng"]},
-    {"v": "1.0.1", "ngay": "1/1/2027", "moi": []},
-    {"v": "1.0", "ngay": "1/1/2027", "moi": ["Bản đầu tiên"]}
+    {
+      "v": "1.2.1",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Mở được từ 0xSwipe"
+      ],
+      "en": [
+        "Can be opened from 0xSwipe"
+      ]
+    },
+    {
+      "v": "1.2",
+      "ngay": "1/1/2027",
+      "moi": [
+        "Thêm tiếng Anh, mặc định theo ngôn ngữ máy",
+        "Chạm ra ngoài bảng để đóng",
+        "PiP: nhấn giữ một mục, bấm PiP để nội dung nổi trên app khác. Kéo đi được, có 3 cỡ"
+      ],
+      "en": [
+        "English panel, follows the system language",
+        "Tap outside to close",
+        "PiP: hold an item, then tap PiP to float it over other apps. Draggable, 3 sizes"
+      ]
+    },
+    {
+      "v": "1.1",
+      "ngay": "1/1/2027",
+      "moi": [
+        "Danh sách dễ đọc hơn: chữ to, hiện 3 dòng, link hiện tên trang trước",
+        "Nhấn giữ một mục để xem đầy đủ, sửa, copy hoặc dán",
+        "Thêm cài đặt cỡ chữ và số dòng"
+      ]
+    },
+    {
+      "v": "1.0.1",
+      "ngay": "1/1/2027",
+      "moi": []
+    },
+    {
+      "v": "1.0",
+      "ngay": "1/1/2027",
+      "moi": [
+        "Bản đầu tiên"
+      ]
+    }
   ]
 }

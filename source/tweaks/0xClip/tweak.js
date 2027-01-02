@@ -1,4 +1,4 @@
-// 0xClip 1.2 - lịch sử clipboard riêng: chữ, link, ảnh; lọc, ghim, yêu thích, xóa tất cả. GPLv3.
+// 0xClip 1.2.1 - lịch sử clipboard riêng: chữ, link, ảnh; lọc, ghim, yêu thích, xóa tất cả. GPLv3.
 // Sống trong SpringBoard nên đọc được thứ vừa copy ở mọi app. Cách đọc clipboard, bắt cú vuốt trên bàn phím và gửi Command-V
 // là học theo ClipLog của 34306 (https://github.com/34306/jinsb).
 if (typeof newClass !== "function" || typeof onPost !== "function" || typeof __jinsb === "undefined") throw new Error("0xClip cần jinsb 2.4.0 trở lên, và “Stay without jinsb” phải bật");
@@ -428,6 +428,7 @@ function datMep(ben) {                                        // một dải h�
   if (!dangMo) docMan(c); mep.setFrame_(khung([ben > 0 ? man[0] - 14 : 0, Math.round(man[1] * 0.55), 14, Math.round(man[1] * 0.35)])); mep.setHidden_(false);
 }
 function xepCachMo(bat) { const k = String(pref("mo")); thu("vuốt bàn phím", () => datVuot(bat && /bàn phím/i.test(k))); thu("mép màn hình", () => datMep(!bat ? 0 : /mép phải/i.test(k) ? 1 : /mép trái/i.test(k) ? -1 : 0)); }
+onPost("vn.thinh.0xclip.mo", () => { if (bat) thu("mở", mo); });       // 0xSwipe gọi
 onPost("com.34306.cliplog.toggle", () => { if (pref("nut")) thu("mở", mo); });
 
 // ---------------- câu hỏi “Cho phép dán” ----------------
@@ -465,4 +466,4 @@ hook("UIAlertController", "viewDidAppear:", (hop, orig) => {
 after(1.5, () => { if (dem < 0) thu("clipboard", () => { dem = bang().changeCount(); }); if (bat) xepCachMo(true); });
 onPrefs(() => { if (bat) xepCachMo(true); if (!cua) return; chonTieng(); if (chonMau()) toMau(); if (noiE) { veNoi(); datNoi(false); } if (dangMo) { datThe(); thoiXoa(); ve(); if (xemE && !dangSua) moXem(xemE); } });
 onSwitch(on => { bat = !!on; if (on) thu("clipboard", () => { dem = bang().changeCount(); }); else { dong(true); dongNoi(); } xepCachMo(bat); });
-log("0xClip 1.2: có", ds.length, "mục, lưu ở", KHO);
+log("0xClip 1.2.1: có", ds.length, "mục, lưu ở", KHO);

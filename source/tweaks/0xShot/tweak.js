@@ -1,4 +1,4 @@
-// 0xShot 0.4 - chụp một vùng màn hình hoặc chụp dài cả trang, rồi PiP, Copy, Lưu ảnh, Chia sẻ. GPLv3.
+// 0xShot 0.5 - chụp một vùng màn hình hoặc chụp dài cả trang, rồi PiP, Copy, Lưu ảnh, Chia sẻ. GPLv3.
 // Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo tay tới đâu chọn tới đó. Bấm lần nữa thì iOS chụp như thường, bấm Nguồn thì thoát.
 // Chỗ bắt các nút học theo Triggr Lite của Jond_ie (https://github.com/project-dy/jinsb-repo). Cách giả ngón tay và lấy ảnh riêng của app
 // trong phần chụp dài học theo Scroll automático của bernardojsm89 (https://github.com/bernardojsm89/jinsb-tweaks), cả hai đều GPLv3.
@@ -91,7 +91,7 @@ function nhan(to, dam, giua) { const l = cls("UILabel").alloc().init(); l.setFon
 function nut(viec) { const b = cls("UIButton").buttonWithType_(0); b.addTarget_action_forControlEvents_(lop, viec, 64); return b; }
 function hinhV(h, f) { const v = cls("UIImageView").alloc().initWithFrame_(f); v.setImage_(h); v.setTintColor_(TRANG); v.setContentMode_(4); return v; }
 function dungKhung(canh) {
-  const W = cls("UIWindow"); cua = W.alloc().initWithWindowScene_(canh); cua.setWindowLevel_(1102); cua.setBackgroundColor_(TRONG);
+  const W = cls("UIWindow"); cua = W.alloc().initWithWindowScene_(canh); cua.setWindowLevel_(1102); cua.setBackgroundColor_(TRONG); cua.setAccessibilityIdentifier_("0xshot");
   anhV = V().initWithFrame_([0, 0, 100, 100]); cua.addSubview_(anhV); lopAnh = tho(anhV.layer());
   lop = Lop.alloc().initWithFrame_([0, 0, 100, 100]); cua.addSubview_(lop);
   cham = V().initWithFrame_([0, 0, 100, 100]); cham.setAutoresizingMask_(18); lop.addSubview_(cham);
@@ -490,8 +490,9 @@ function bamNguon() { if (!bat) return false; if (dai) { huyDai("nút Nguồn");
 hook("SBLockHardwareButton", "singlePress:", (self, orig) => { if (!thu("nút Nguồn", bamNguon, false)) orig(); });
 hook("SBLockHardwareButton", "doublePress:", (self, orig) => { if (bat) thu("nút Nguồn", () => { if (dai) huyDai("nút Nguồn"); dong(true); }); orig(); });       // hai lần là ví Apple: nhường chỗ
 onPost("vn.thinh.0xshot.mo", () => { if (bat) thu("mở", () => { if (dangMo) dong(); else mo(); }); });       // để tweak khác hoặc phím tắt gọi
+onPost("vn.thinh.0xshot.dai", () => { if (bat && !dai) thu("mở", () => { if (dangMo) dong(true); if (mo()) after(0.45, () => { if (dangMo) batDai(); }); }); });       // 0xSwipe gọi thẳng chụp dài; chờ một chút cho ngón tay thật rời màn hình
 
 // Từ jinsb 2.5, app Phím tắt có hành động đổi công tắc của tweak. Công tắc "goi" đổi bên nào cũng là mở 0xShot: gắn được vào nút Tác vụ, chạm mặt lưng.
 onPrefs(() => { chonTieng(); if (dangMo) datHang(); const g = pref("goi"); if (g !== goiCu) { goiCu = g; after(0.4, () => { if (bat && !dangMo && !dai) thu("mở", mo); }); } });
 onSwitch(on => { bat = !!on; if (!on) { if (dai) huyDai("tắt tweak"); dong(true); dongChia(); dongNoi(); } });
-log("0xShot 0.4: đã chạy");
+log("0xShot 0.5: đã chạy");

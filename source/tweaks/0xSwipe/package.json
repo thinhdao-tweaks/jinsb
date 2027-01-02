@@ -1,0 +1,331 @@
+{
+  "id": "vn.thinh.0xswipe",
+  "name": "0xSwipe",
+  "version": "0.1",
+  "author": "Thinh Dao",
+  "section": "System",
+  "description": "Vuốt ở góc thanh trạng thái để làm một việc. Bản thử.\n\n- Hai góc: giờ và pin. Mỗi góc có vuốt phải, vuốt trái, chạm đôi, nhấn giữ\n- Gán được: 0xShot, 0xClip, chụp màn hình, khóa máy, đèn pin, im lặng, khóa xoay, chế độ tối, tiết kiệm pin, Wi-Fi, Bluetooth, app trước đó, đa nhiệm, nhạc, mở app, chạy phím tắt\n- Mặc định: vuốt phải ở giờ là mở 0xShot\n- Không chạy ở màn hình khóa\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Swipe, double tap or hold the corners of the status bar to run an action: 0xShot, 0xClip, screenshot, lock, flashlight, toggles, previous app, App Switcher, music, open an app, run a shortcut. Off on the Lock Screen. Test version.",
+  "prefs": [
+    {
+      "key": "tieng",
+      "title": "Ngôn ngữ dòng báo\nLanguage of messages",
+      "kind": "choice",
+      "options": [
+        "Theo máy / Auto",
+        "Tiếng Việt",
+        "English"
+      ],
+      "default": "Theo máy / Auto"
+    },
+    {
+      "kind": "note",
+      "title": "GÓC TRÁI, chỗ đồng hồ\nLEFT CORNER, the clock"
+    },
+    {
+      "key": "gioPhai",
+      "title": "Giờ: vuốt sang phải\nClock: swipe right",
+      "kind": "choice",
+      "options": [
+        "Không dùng / None",
+        "0xShot: cắt vùng / Crop",
+        "0xShot: chụp dài / Scrolling",
+        "0xClip: mở / Open",
+        "Chụp màn hình / Screenshot",
+        "Khóa máy / Lock",
+        "Đèn pin / Flashlight",
+        "Im lặng / Silent",
+        "Khóa xoay / Rotation lock",
+        "Chế độ tối / Dark mode",
+        "Tiết kiệm pin / Low power",
+        "Wi-Fi",
+        "Bluetooth",
+        "App trước đó / Previous app",
+        "Đa nhiệm / App Switcher",
+        "Trung tâm điều khiển / Control Center",
+        "Mở app 1 / Open app 1",
+        "Mở app 2 / Open app 2",
+        "Phím tắt 1 / Shortcut 1",
+        "Phím tắt 2 / Shortcut 2",
+        "Phát, dừng nhạc / Play, pause",
+        "Bài sau / Next track",
+        "Bài trước / Previous track"
+      ],
+      "default": "0xShot: cắt vùng / Crop"
+    },
+    {
+      "key": "gioTrai",
+      "title": "Giờ: vuốt sang trái\nClock: swipe left",
+      "kind": "choice",
+      "options": [
+        "Không dùng / None",
+        "0xShot: cắt vùng / Crop",
+        "0xShot: chụp dài / Scrolling",
+        "0xClip: mở / Open",
+        "Chụp màn hình / Screenshot",
+        "Khóa máy / Lock",
+        "Đèn pin / Flashlight",
+        "Im lặng / Silent",
+        "Khóa xoay / Rotation lock",
+        "Chế độ tối / Dark mode",
+        "Tiết kiệm pin / Low power",
+        "Wi-Fi",
+        "Bluetooth",
+        "App trước đó / Previous app",
+        "Đa nhiệm / App Switcher",
+        "Trung tâm điều khiển / Control Center",
+        "Mở app 1 / Open app 1",
+        "Mở app 2 / Open app 2",
+        "Phím tắt 1 / Shortcut 1",
+        "Phím tắt 2 / Shortcut 2",
+        "Phát, dừng nhạc / Play, pause",
+        "Bài sau / Next track",
+        "Bài trước / Previous track"
+      ],
+      "default": "Không dùng / None"
+    },
+    {
+      "key": "gioDoi",
+      "title": "Giờ: chạm đôi\nClock: double tap",
+      "kind": "choice",
+      "options": [
+        "Không dùng / None",
+        "0xShot: cắt vùng / Crop",
+        "0xShot: chụp dài / Scrolling",
+        "0xClip: mở / Open",
+        "Chụp màn hình / Screenshot",
+        "Khóa máy / Lock",
+        "Đèn pin / Flashlight",
+        "Im lặng / Silent",
+        "Khóa xoay / Rotation lock",
+        "Chế độ tối / Dark mode",
+        "Tiết kiệm pin / Low power",
+        "Wi-Fi",
+        "Bluetooth",
+        "App trước đó / Previous app",
+        "Đa nhiệm / App Switcher",
+        "Trung tâm điều khiển / Control Center",
+        "Mở app 1 / Open app 1",
+        "Mở app 2 / Open app 2",
+        "Phím tắt 1 / Shortcut 1",
+        "Phím tắt 2 / Shortcut 2",
+        "Phát, dừng nhạc / Play, pause",
+        "Bài sau / Next track",
+        "Bài trước / Previous track"
+      ],
+      "default": "Không dùng / None"
+    },
+    {
+      "key": "gioGiu",
+      "title": "Giờ: nhấn giữ\nClock: hold",
+      "kind": "choice",
+      "options": [
+        "Không dùng / None",
+        "0xShot: cắt vùng / Crop",
+        "0xShot: chụp dài / Scrolling",
+        "0xClip: mở / Open",
+        "Chụp màn hình / Screenshot",
+        "Khóa máy / Lock",
+        "Đèn pin / Flashlight",
+        "Im lặng / Silent",
+        "Khóa xoay / Rotation lock",
+        "Chế độ tối / Dark mode",
+        "Tiết kiệm pin / Low power",
+        "Wi-Fi",
+        "Bluetooth",
+        "App trước đó / Previous app",
+        "Đa nhiệm / App Switcher",
+        "Trung tâm điều khiển / Control Center",
+        "Mở app 1 / Open app 1",
+        "Mở app 2 / Open app 2",
+        "Phím tắt 1 / Shortcut 1",
+        "Phím tắt 2 / Shortcut 2",
+        "Phát, dừng nhạc / Play, pause",
+        "Bài sau / Next track",
+        "Bài trước / Previous track"
+      ],
+      "default": "Không dùng / None"
+    },
+    {
+      "kind": "note",
+      "title": "GÓC PHẢI, chỗ pin\nRIGHT CORNER, the battery"
+    },
+    {
+      "key": "pinPhai",
+      "title": "Pin: vuốt sang phải\nBattery: swipe right",
+      "kind": "choice",
+      "options": [
+        "Không dùng / None",
+        "0xShot: cắt vùng / Crop",
+        "0xShot: chụp dài / Scrolling",
+        "0xClip: mở / Open",
+        "Chụp màn hình / Screenshot",
+        "Khóa máy / Lock",
+        "Đèn pin / Flashlight",
+        "Im lặng / Silent",
+        "Khóa xoay / Rotation lock",
+        "Chế độ tối / Dark mode",
+        "Tiết kiệm pin / Low power",
+        "Wi-Fi",
+        "Bluetooth",
+        "App trước đó / Previous app",
+        "Đa nhiệm / App Switcher",
+        "Trung tâm điều khiển / Control Center",
+        "Mở app 1 / Open app 1",
+        "Mở app 2 / Open app 2",
+        "Phím tắt 1 / Shortcut 1",
+        "Phím tắt 2 / Shortcut 2",
+        "Phát, dừng nhạc / Play, pause",
+        "Bài sau / Next track",
+        "Bài trước / Previous track"
+      ],
+      "default": "Không dùng / None"
+    },
+    {
+      "key": "pinTrai",
+      "title": "Pin: vuốt sang trái\nBattery: swipe left",
+      "kind": "choice",
+      "options": [
+        "Không dùng / None",
+        "0xShot: cắt vùng / Crop",
+        "0xShot: chụp dài / Scrolling",
+        "0xClip: mở / Open",
+        "Chụp màn hình / Screenshot",
+        "Khóa máy / Lock",
+        "Đèn pin / Flashlight",
+        "Im lặng / Silent",
+        "Khóa xoay / Rotation lock",
+        "Chế độ tối / Dark mode",
+        "Tiết kiệm pin / Low power",
+        "Wi-Fi",
+        "Bluetooth",
+        "App trước đó / Previous app",
+        "Đa nhiệm / App Switcher",
+        "Trung tâm điều khiển / Control Center",
+        "Mở app 1 / Open app 1",
+        "Mở app 2 / Open app 2",
+        "Phím tắt 1 / Shortcut 1",
+        "Phím tắt 2 / Shortcut 2",
+        "Phát, dừng nhạc / Play, pause",
+        "Bài sau / Next track",
+        "Bài trước / Previous track"
+      ],
+      "default": "Không dùng / None"
+    },
+    {
+      "key": "pinDoi",
+      "title": "Pin: chạm đôi\nBattery: double tap",
+      "kind": "choice",
+      "options": [
+        "Không dùng / None",
+        "0xShot: cắt vùng / Crop",
+        "0xShot: chụp dài / Scrolling",
+        "0xClip: mở / Open",
+        "Chụp màn hình / Screenshot",
+        "Khóa máy / Lock",
+        "Đèn pin / Flashlight",
+        "Im lặng / Silent",
+        "Khóa xoay / Rotation lock",
+        "Chế độ tối / Dark mode",
+        "Tiết kiệm pin / Low power",
+        "Wi-Fi",
+        "Bluetooth",
+        "App trước đó / Previous app",
+        "Đa nhiệm / App Switcher",
+        "Trung tâm điều khiển / Control Center",
+        "Mở app 1 / Open app 1",
+        "Mở app 2 / Open app 2",
+        "Phím tắt 1 / Shortcut 1",
+        "Phím tắt 2 / Shortcut 2",
+        "Phát, dừng nhạc / Play, pause",
+        "Bài sau / Next track",
+        "Bài trước / Previous track"
+      ],
+      "default": "Không dùng / None"
+    },
+    {
+      "key": "pinGiu",
+      "title": "Pin: nhấn giữ\nBattery: hold",
+      "kind": "choice",
+      "options": [
+        "Không dùng / None",
+        "0xShot: cắt vùng / Crop",
+        "0xShot: chụp dài / Scrolling",
+        "0xClip: mở / Open",
+        "Chụp màn hình / Screenshot",
+        "Khóa máy / Lock",
+        "Đèn pin / Flashlight",
+        "Im lặng / Silent",
+        "Khóa xoay / Rotation lock",
+        "Chế độ tối / Dark mode",
+        "Tiết kiệm pin / Low power",
+        "Wi-Fi",
+        "Bluetooth",
+        "App trước đó / Previous app",
+        "Đa nhiệm / App Switcher",
+        "Trung tâm điều khiển / Control Center",
+        "Mở app 1 / Open app 1",
+        "Mở app 2 / Open app 2",
+        "Phím tắt 1 / Shortcut 1",
+        "Phím tắt 2 / Shortcut 2",
+        "Phát, dừng nhạc / Play, pause",
+        "Bài sau / Next track",
+        "Bài trước / Previous track"
+      ],
+      "default": "Không dùng / None"
+    },
+    {
+      "kind": "note",
+      "title": "APP VÀ PHÍM TẮT. Ghi tên app như dưới icon, ví dụ Zalo. Phím tắt ghi đúng tên trong app Phím tắt, lúc chạy app đó sẽ mở lên.\nAPPS AND SHORTCUTS. Type the app name as shown under its icon. Type the exact name of the shortcut; the Shortcuts app opens when it runs."
+    },
+    {
+      "key": "app1",
+      "title": "App 1",
+      "kind": "text",
+      "default": ""
+    },
+    {
+      "key": "app2",
+      "title": "App 2",
+      "kind": "text",
+      "default": ""
+    },
+    {
+      "key": "pt1",
+      "title": "Phím tắt 1\nShortcut 1",
+      "kind": "text",
+      "default": ""
+    },
+    {
+      "key": "pt2",
+      "title": "Phím tắt 2\nShortcut 2",
+      "kind": "text",
+      "default": ""
+    },
+    {
+      "key": "rung",
+      "title": "Rung nhẹ khi nhận cử chỉ\nHaptic feedback",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "kind": "note",
+      "title": "Chạy ở màn hình chính và trong app, khi cầm dọc. Không chạy ở màn hình khóa. Gọi 0xShot cần 0xShot 0.5, gọi 0xClip cần 0xClip 1.2.1.\nWorks on the Home Screen and in apps, in portrait. Off on the Lock Screen. 0xShot actions need 0xShot 0.5, 0xClip needs 0xClip 1.2.1."
+    },
+    {
+      "kind": "note",
+      "title": "Chạm đôi trong app: lần chạm đầu iOS có thể cuộn trang lên đầu. Không thích thì dùng vuốt hoặc nhấn giữ.\nDouble tap inside an app may also scroll the page to the top, as iOS does on a tap there. Swipe or hold avoids that."
+    }
+  ],
+  "changes": [
+    {
+      "v": "0.1",
+      "ngay": "2/1/2027",
+      "moi": [
+        "Bản thử đầu tiên"
+      ],
+      "en": [
+        "First test version"
+      ]
+    }
+  ]
+}
