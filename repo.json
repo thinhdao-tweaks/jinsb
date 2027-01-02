@@ -64,7 +64,8 @@
    "description": "Vuốt ở góc thanh trạng thái để làm một việc. Bản thử.\n\n- Hai góc: giờ và pin. Mỗi góc có vuốt phải, vuốt trái, chạm đôi, nhấn giữ\n- Gán được: 0xShot, 0xClip, chụp màn hình, khóa máy, đèn pin, im lặng, khóa xoay, chế độ tối, tiết kiệm pin, Wi-Fi, Bluetooth, app trước đó, đa nhiệm, nhạc, mở app, chạy phím tắt\n- Mặc định: vuốt phải ở giờ là mở 0xShot\n- Không chạy ở màn hình khóa\n\nYêu cầu: jinsb 2.4.0+\n\nEN: Swipe, double tap or hold the corners of the status bar to run an action: 0xShot, 0xClip, screenshot, lock, flashlight, toggles, previous app, App Switcher, music, open an app, run a shortcut. Off on the Lock Screen. Test version.\n\nMới ở bản 0.1 (2/1/2027)\n- Bản thử đầu tiên\n\nEN\n- First test version",
    "section": "System",
    "file": "packages/vn.thinh.0xswipe-0.1-1f14bb8e.json",
-   "sha256": "1f14bb8ea8984b508aeb2e5409e4cd3abe1ac6a4927c8c368ce807bdbe98fa2c"
+   "sha256": "1f14bb8ea8984b508aeb2e5409e4cd3abe1ac6a4927c8c368ce807bdbe98fa2c",
+   "icon": "icons/vn.thinh.0xswipe.png"
   }
  ],
  "icon": "robot-beta.png"
