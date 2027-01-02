@@ -124,6 +124,11 @@
 
 ## 0xShot
 
+**0.4** (2/1/2027)
+
+- Nút X nằm cạnh Chia sẻ khi đã chọn vùng
+- EN: The X sits next to Share once an area is selected
+
 **0.3** (2/1/2027)
 
 - Sửa lỗi bấm Chụp dài mà trang đứng im vì không nhận ra app đang mở

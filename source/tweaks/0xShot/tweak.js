@@ -1,4 +1,4 @@
-// 0xShot 0.3 - chụp một vùng màn hình hoặc chụp dài cả trang, rồi PiP, Copy, Lưu ảnh, Chia sẻ. GPLv3.
+// 0xShot 0.4 - chụp một vùng màn hình hoặc chụp dài cả trang, rồi PiP, Copy, Lưu ảnh, Chia sẻ. GPLv3.
 // Bấm Nguồn + Tăng âm lượng: màn hình đứng yên, kéo tay tới đâu chọn tới đó. Bấm lần nữa thì iOS chụp như thường, bấm Nguồn thì thoát.
 // Chỗ bắt các nút học theo Triggr Lite của Jond_ie (https://github.com/project-dy/jinsb-repo). Cách giả ngón tay và lấy ảnh riêng của app
 // trong phần chụp dài học theo Scroll automático của bernardojsm89 (https://github.com/bernardojsm89/jinsb-tweaks), cả hai đều GPLv3.
@@ -83,7 +83,7 @@ const rung = (kieu = 0) => { if (pref("rung") === false) return; try { cls("UIIm
 function muot(giay, fn) { const V = cls("UIView"); V.beginAnimations_context_(null, null); V.setAnimationDuration_(giay); V.setAnimationCurve_(2); fn(); V.commitAnimations(); }
 
 // ---------------- khung cắt ----------------
-let cua = null, anhV = null, lopAnh = null, lop = null, cham = null, khungV = null, coNhan = null, vien = null, hang = [], nutVien = [], gocV = [], canhV = [], vachV = null, xem = null, xemAnh = null;
+let cua = null, anhV = null, lopAnh = null, lop = null, cham = null, khungV = null, coNhan = null, vien = null, hang = [], nutVien = [], nutHuy = null, vachHuy = null, rongVien = 340, gocV = [], canhV = [], vachV = null, xem = null, xemAnh = null;
 let dangMo = false, vung = null, sanCo = null, keoTu = null, batCham = null, hienGoc = true, dungCanh = null, dangLam = false, lanMo = 0, chuCo = "";
 const V = () => cls("UIView").alloc();
 function nenVien(v, r) { v.setBackgroundColor_(NEN); v.layer().setCornerRadius_(r); v.layer().setBorderWidth_(1); v.layer().setBorderColor_(VIEN.CGColor()); }
@@ -110,17 +110,18 @@ function dungKhung(canh) {
   coNhan = nhan(14, 0.3, true); coNhan.setFont_(cls("UIFont").monospacedDigitSystemFontOfSize_weight_(14, 0.3)); coNhan.setBackgroundColor_(NEN); coNhan.setClipsToBounds_(true); coNhan.layer().setCornerRadius_(13); coNhan.setFrame_([0, 0, 116, 26]); lop.addSubview_(coNhan);
   vien = V().initWithFrame_([0, 0, 340, 74]); nenVien(vien, 26); lop.addSubview_(vien);
   nutVien = [["pip", "os_pip:", "rectangle.inset.bottomright.filled", "pip.enter"], ["copy", "os_copy:", "doc.on.doc"], ["luu", "os_luu:", "square.and.arrow.down"], ["chia", "os_chia:", "square.and.arrow.up"]].map(([k, viec, ...ten], i) => {
-    const b = nut(viec), h = hinhV(hinh(20, ...ten), [0, 9, 81, 32]), l = nhan(13, 0.1, true); b.setFrame_([8 + 81 * i, 0, 81, 74]); l.setFrame_([0, 45, 81, 18]); b.addSubview_(h); b.addSubview_(l); vien.addSubview_(b); return [k, b, l];
+    const b = nut(viec), h = hinhV(hinh(20, ...ten), [0, 9, 81, 32]), l = nhan(13, 0.1, true); b.setFrame_([8 + 81 * i, 0, 81, 74]); l.setFrame_([0, 45, 81, 18]); b.addSubview_(h); b.addSubview_(l); vien.addSubview_(b); return [k, b, l, h];
   });
+  vachHuy = V().initWithFrame_([0, 18, 1, 38]); vachHuy.setBackgroundColor_(mau("FFFFFF", 0.18)); vien.addSubview_(vachHuy); nutHuy = nut("os_dong:"); nutHuy.addSubview_(hinhV(hinh(17, "xmark"), [0, 0, 52, 74])); vien.addSubview_(nutHuy);       // hủy nằm sát nút Chia sẻ, khỏi với tay xuống đáy
   hang = [["dai", "os_dai:", "rectangle.expand.vertical", "arrow.down"], ["ca", "os_ca:", "camera"]].map(([k, viec, ...ten]) => { const b = nut(viec), l = nhan(16, 0.1); nenVien(b, 27); b.addSubview_(hinhV(hinh(18, ...ten), [14, 11, 32, 32])); b.addSubview_(l); lop.addSubview_(b); return [k, b, l]; });
   const d = nut("os_dong:"); nenVien(d, 27); d.addSubview_(hinhV(hinh(17, "xmark"), [0, 0, 54, 54])); lop.addSubview_(d); hang.push(["dong", d, null]);
   xem = cls("UIScrollView").alloc().initWithFrame_([0, 0, 100, 100]); xem.layer().setCornerRadius_(14); xem.setClipsToBounds_(true); xem.setBackgroundColor_(mau("202127")); xem.setHidden_(true); lop.addSubview_(xem);
   xemAnh = cls("UIImageView").alloc().initWithFrame_([0, 0, 100, 100]); xem.addSubview_(xemAnh);
 }
 const dayY = () => man[1] - (ngang() ? 78 : 102), tron = v => Math.round(v * tyLe) / tyLe;
-function datHang() {                                          // chữ theo ngôn ngữ và hàng nút dưới đáy; đang xem ảnh ghép thì chỉ còn nút đóng; màn hình hẹp thì nút chụp thường chỉ còn hình
-  for (const [k, b, l] of nutVien) { l.setText_(N[k]); b.setAccessibilityLabel_(N[k]); }
-  const co = hang.filter(([k]) => !sanCo || k === "dong"); for (const h of hang) h[1].setHidden_(!co.includes(h)); let rong = co.map(([k, b, l]) => { b.setAccessibilityLabel_(N[k]); if (!l) return 54; l.setText_(N[k]); return 74 + Math.ceil(l.sizeThatFits_([300, 30])[0]); });
+function datHang() {                                          // chữ theo ngôn ngữ và hàng nút dưới đáy; chọn vùng rồi thì nút đóng chuyển lên viên nút; màn hình hẹp thì nút chụp thường chỉ còn hình
+  rongVien = Math.min(376, man[0] - 16); const o = Math.floor((rongVien - 64) / 4); nutVien.forEach(([k, b, l, h], i) => { l.setText_(N[k]); b.setAccessibilityLabel_(N[k]); b.setFrame_([6 + o * i, 0, o, 74]); h.setFrame_([0, 9, o, 32]); l.setFrame_([0, 45, o, 18]); }); vachHuy.setFrame_([6 + o * 4, 18, 1, 38]); nutHuy.setFrame_([7 + o * 4, 0, 52, 74]); nutHuy.setAccessibilityLabel_(N.dong);
+  const co = hang.filter(([k]) => !sanCo && (k !== "dong" || !vung)); for (const h of hang) h[1].setHidden_(!co.includes(h)); let rong = co.map(([k, b, l]) => { b.setAccessibilityLabel_(N[k]); if (!l) return 54; l.setText_(N[k]); return 74 + Math.ceil(l.sizeThatFits_([300, 30])[0]); });
   const tong = () => rong.reduce((a, b) => a + b, 0) + 10 * (rong.length - 1); if (tong() > man[0] - 20) rong = rong.map((r, i) => co[i][0] === "ca" ? 60 : r);
   let x = (man[0] - tong()) / 2; co.forEach(([k, b, l], i) => { b.setFrame_([x, dayY(), rong[i], 54]); if (l) { l.setHidden_(rong[i] < 74); l.setFrame_([54, 12, Math.max(0, rong[i] - 74), 30]); } x += rong[i] + 10; });
 }
@@ -131,8 +132,8 @@ function datKhung() {                                         // chỗ của khu
   coNhan.setCenter_([kep(x + w / 2, 66, man[0] - 66), y - 41 > (ngang() ? 4 : 54) ? y - 28 : Math.min(y + 28, man[1] - 30)]);
 }
 function datVien() {                                          // viên nút: dưới khung, hết chỗ thì lên trên, hết nữa thì vào trong
-  const day = dayY() - 12; if (sanCo) { vien.setFrame_([(man[0] - 340) / 2, day - 74, 340, 74]); return; } if (!vung) return;
-  const [x, y, w, h] = vung, duoi = y + h + 20, tren = y - 74 - 48; vien.setFrame_([kep(x + w / 2 - 170, 8, man[0] - 348), duoi + 74 <= day ? duoi : tren >= (ngang() ? 8 : 58) ? tren : kep(y + h - 88, 58, day - 74), 340, 74]);
+  const day = dayY() - 12; if (sanCo) { vien.setFrame_([(man[0] - rongVien) / 2, dayY() - 20, rongVien, 74]); return; } if (!vung) return;
+  const [x, y, w, h] = vung, duoi = y + h + 20, tren = y - 74 - 48; vien.setFrame_([kep(x + w / 2 - rongVien / 2, 8, man[0] - rongVien - 8), duoi + 74 <= day ? duoi : tren >= (ngang() ? 8 : 58) ? tren : kep(y + h - 88, 58, day - 74), rongVien, 74]);
   const cho = [[w / 2, -4.5], [w / 2, h + 4.5], [-4.5, h / 2], [w + 4.5, h / 2]]; canhV.forEach((t, i) => { t.setCenter_(cho[i]); t.setHidden_((i < 2 ? w : h) < 110); });
 }
 const hienNut = ro => { for (const v of [vien, ...hang.map(h => h[1])]) v.setAlpha_(ro); };
@@ -156,7 +157,7 @@ function keo(g) {
   const b = Number(g.state()), p = g.locationInView_(lop); if (batCham) { if (b === 1) batCham(p); return; } if (!dangMo || dangLam || sanCo) { keoTu = null; return; }
   if (b === 1) { keoTu = batKeo(p); dangTay(true); muot(0.12, () => hienNut(0)); }
   else if (b === 2 && keoTu) theoKeo(keoTu, p);
-  else if (b > 2 && keoTu) { if (!vung || vung[2] < 24 || vung[3] < 24) vung = keoTu.goc; keoTu = null; dangTay(false); coVung(!!vung); datKhung(); datVien(); muot(0.16, () => hienNut(1)); }
+  else if (b > 2 && keoTu) { if (!vung || vung[2] < 24 || vung[3] < 24) vung = keoTu.goc; const cu = keoTu.goc; keoTu = null; dangTay(false); coVung(!!vung); if (!cu !== !vung) datHang(); datKhung(); datVien(); muot(0.16, () => hienNut(1)); }
 }
 
 // ---------------- mở, đóng ----------------
@@ -178,7 +179,7 @@ function bay(c, k) {                                          // k: ảnh ghép 
   return true;
 }
 function datXem(k) {                                          // ảnh ghép: cuộn lên xuống để soát chỗ nối
-  const tren = ngang() ? 16 : 70, cao = dayY() - 12 - 74 - 18 - tren, rong = Math.min(man[0] - 72, 330), h = Math.round(rong * k.co[1] / k.co[0]), hien = Math.min(cao, h);
+  const tren = ngang() ? 16 : 70, cao = dayY() - 20 - 18 - tren, rong = Math.min(man[0] - 72, 330), h = Math.round(rong * k.co[1] / k.co[0]), hien = Math.min(cao, h);
   xem.setFrame_([(man[0] - rong) / 2, tren + (cao - hien) / 2, rong, hien]); xemAnh.setFrame_([0, 0, rong, h]); xemAnh.setImage_(k.hinh.imageByPreparingThumbnailOfSize_([rong * 2, h * 2]) || k.hinh); xem.setContentSize_([rong, h]); xem.setContentOffset_animated_([0, 0], false);
 }
 const xoayLai = v => v.setTransform_([1, 0, 0, 1, 0, 0]);
@@ -493,4 +494,4 @@ onPost("vn.thinh.0xshot.mo", () => { if (bat) thu("mở", () => { if (dangMo) do
 // Từ jinsb 2.5, app Phím tắt có hành động đổi công tắc của tweak. Công tắc "goi" đổi bên nào cũng là mở 0xShot: gắn được vào nút Tác vụ, chạm mặt lưng.
 onPrefs(() => { chonTieng(); if (dangMo) datHang(); const g = pref("goi"); if (g !== goiCu) { goiCu = g; after(0.4, () => { if (bat && !dangMo && !dai) thu("mở", mo); }); } });
 onSwitch(on => { bat = !!on; if (!on) { if (dai) huyDai("tắt tweak"); dong(true); dongChia(); dongNoi(); } });
-log("0xShot 0.3: đã chạy");
+log("0xShot 0.4: đã chạy");
